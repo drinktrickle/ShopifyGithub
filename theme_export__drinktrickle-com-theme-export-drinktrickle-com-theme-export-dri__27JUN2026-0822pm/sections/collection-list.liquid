@@ -1,0 +1,20 @@
+<div class="collection-page">
+  <div class="container">
+    <h1>{{ collection.title }}</h1>
+    <div class="coll-grid">
+      {%- for product in collection.products -%}
+        {%- render 'product-card', product: product -%}
+      {%- else -%}
+        <div style="grid-column:1/-1;padding:60px;text-align:center;color:#999;font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;">No products yet.</div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [],
+  "presets": [{ "name": "Collection" }]
+}
+{% endschema %}

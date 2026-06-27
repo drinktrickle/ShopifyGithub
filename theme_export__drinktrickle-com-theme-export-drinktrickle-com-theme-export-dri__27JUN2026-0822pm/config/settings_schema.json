@@ -1,0 +1,99 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Trickle",
+    "theme_version": "2.0.0",
+    "theme_author": "Trickle",
+    "theme_documentation_url": "https://trickle.co",
+    "theme_support_url": "https://trickle.co"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "brand_color",
+        "label": "Brand / accent color",
+        "default": "#ff4b00",
+        "info": "Used for buttons, ticker bar, highlights."
+      },
+      {
+        "type": "color",
+        "id": "dark_color",
+        "label": "Dark color",
+        "default": "#1c1c1a",
+        "info": "Used for dark sections, header cart button, footer."
+      },
+      {
+        "type": "color",
+        "id": "body_bg",
+        "label": "Page background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "body_text",
+        "label": "Body text color",
+        "default": "#1c1c1a"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_free_shipping_bar",
+        "label": "Show free shipping progress bar",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold (in pence/cents)",
+        "default": 3000,
+        "info": "e.g. 3000 = £30.00"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32×32px recommended."
+      }
+    ]
+  },
+  {
+    "name": "Cart Upsell",
+    "settings": [
+      {
+        "type": "text",
+        "id": "cart_upsell_title",
+        "label": "Upsell product title",
+        "default": "Try our Trickle Bottle",
+        "info": "Shown in the cart drawer as a 'You might also like' suggestion."
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_price",
+        "label": "Upsell product price",
+        "default": "£24.99"
+      },
+      {
+        "type": "text",
+        "id": "cart_upsell_variant_id",
+        "label": "Upsell variant ID",
+        "info": "Paste the Shopify variant ID. Leave blank to disable cart upsell."
+      },
+      {
+        "type": "image_picker",
+        "id": "cart_upsell_image",
+        "label": "Upsell product image"
+      }
+    ]
+  }
+]

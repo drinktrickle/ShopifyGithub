@@ -1,0 +1,67 @@
+{%- assign desktop_height = section.settings.desktop_height | default: 100 -%}
+{%- assign mobile_height = section.settings.mobile_height | default: 90 -%}
+
+<section class="hero" style="--hero-height-desktop: {{ desktop_height }}vh; --hero-height-mobile: {{ mobile_height }}vh; background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  {%- if section.settings.bg_image != blank or section.settings.bg_image_mobile != blank -%}
+    <div class="hero-bg-img">
+      {%- if section.settings.bg_image != blank -%}
+        <img
+          class="hero-bg-desktop"
+          src="{{ section.settings.bg_image | image_url: width: 2400 }}"
+          alt=""
+          loading="eager"
+        >
+      {%- endif -%}
+      {%- if section.settings.bg_image_mobile != blank -%}
+        <img
+          class="hero-bg-mobile"
+          src="{{ section.settings.bg_image_mobile | image_url: width: 1200 }}"
+          alt=""
+          loading="eager"
+        >
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="container">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="hero-eyebrow" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.75 }};">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="hero-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.line1 | default: 'NEXT-GEN' }}<br>{{ section.settings.line2 | default: 'HYDRATION' }}</h1>
+    {%- if section.settings.subtext != blank -%}
+      <p class="hero-sub" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+    <div class="hero-ctas">
+      {%- if section.settings.cta1_text != blank -%}
+        <a href="{{ section.settings.cta1_url | default: '/collections/all' }}" class="btn" style="background: {{ section.settings.btn1_color }}; color: {{ section.settings.btn1_text_color }};">{{ section.settings.cta1_text }}</a>
+      {%- endif -%}
+      {%- if section.settings.cta2_text != blank -%}
+        <a href="{{ section.settings.cta2_url | default: '/pages/about' }}" class="hero-link" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.cta2_text }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow / tagline" },
+    { "type": "text", "id": "line1", "label": "Heading line 1", "default": "NEXT-GEN" },
+    { "type": "text", "id": "line2", "label": "Heading line 2", "default": "HYDRATION" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Two products. Four electrolytes. Zero BS." },
+    { "type": "text", "id": "cta1_text", "label": "Button 1 text", "default": "Shop Now" },
+    { "type": "url", "id": "cta1_url", "label": "Button 1 URL" },
+    { "type": "color", "id": "btn1_color", "label": "Button 1 background", "default": "#ff4b00" },
+    { "type": "color", "id": "btn1_text_color", "label": "Button 1 text color", "default": "#1c1c1a" },
+    { "type": "text", "id": "cta2_text", "label": "Link text (optional)", "default": "Learn More" },
+    { "type": "url", "id": "cta2_url", "label": "Link URL" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "image_picker", "id": "bg_image", "label": "Background image — Desktop" },
+    { "type": "image_picker", "id": "bg_image_mobile", "label": "Background image — Mobile", "info": "Falls back to desktop image if left empty." },
+    { "type": "range", "id": "desktop_height", "label": "Desktop height", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 100 },
+    { "type": "range", "id": "mobile_height", "label": "Mobile height", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 90 }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

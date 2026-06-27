@@ -1,0 +1,908 @@
+{%- if section.settings.image_position == 'right' -%}
+  {%- assign img_order = 2 -%}
+  {%- assign info_order = 1 -%}
+{%- else -%}
+  {%- assign img_order = 1 -%}
+  {%- assign info_order = 2 -%}
+{%- endif -%}
+
+<!-- MAIN LAYOUT -->
+<div class="pd-wrap" style="background: {{ section.settings.bg_color }};">
+  <div class="pd-main">
+
+    <!-- GALLERY -->
+    <div class="pd-gallery-wrap" style="order: {{ img_order }};">
+      <div class="pd-gallery-inner">
+
+        {%- assign has_thumbs = false -%}
+        {%- if section.settings.img2 != blank or section.settings.img3 != blank or section.settings.img4 != blank -%}
+          {%- assign has_thumbs = true -%}
+        {%- elsif product.images.size > 1 -%}
+          {%- assign has_thumbs = true -%}
+        {%- endif -%}
+
+        {%- if has_thumbs -%}
+          <div class="pd-thumbs-v">
+            {%- if section.settings.img1 != blank -%}
+              <button class="pd-thumb-v is-active" data-src="{{ section.settings.img1 | image_url: width: 1400 }}"><img src="{{ section.settings.img1 | image_url: width: 120 }}" alt=""></button>
+              {%- if section.settings.img2 != blank -%}<button class="pd-thumb-v" data-src="{{ section.settings.img2 | image_url: width: 1400 }}"><img src="{{ section.settings.img2 | image_url: width: 120 }}" alt=""></button>{%- endif -%}
+              {%- if section.settings.img3 != blank -%}<button class="pd-thumb-v" data-src="{{ section.settings.img3 | image_url: width: 1400 }}"><img src="{{ section.settings.img3 | image_url: width: 120 }}" alt=""></button>{%- endif -%}
+              {%- if section.settings.img4 != blank -%}<button class="pd-thumb-v" data-src="{{ section.settings.img4 | image_url: width: 1400 }}"><img src="{{ section.settings.img4 | image_url: width: 120 }}" alt=""></button>{%- endif -%}
+            {%- else -%}
+              {%- for img in product.images limit: 5 -%}
+                <button class="pd-thumb-v{% if forloop.first %} is-active{% endif %}" data-src="{{ img | image_url: width: 1400 }}"><img src="{{ img | image_url: width: 120 }}" alt="{{ img.alt | escape }}"></button>
+              {%- endfor -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        <div class="pd-main-img" style="background: {{ section.settings.img_bg_color }};">
+          {%- if section.settings.img1 != blank -%}
+            <img src="{{ section.settings.img1 | image_url: width: 1400 }}" alt="" id="pd-main-photo" loading="eager" data-zoom-src="{{ section.settings.img1 | image_url: width: 2000 }}" title="Click to zoom">
+          {%- elsif product.featured_image -%}
+            <img src="{{ product.featured_image | image_url: width: 1400 }}" alt="{{ product.featured_image.alt | escape }}" id="pd-main-photo" loading="eager" data-zoom-src="{{ product.featured_image | image_url: width: 2000 }}" title="Click to zoom">
+          {%- else -%}
+            <div class="pd-no-img"><p>No image</p></div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INFO -->
+    <div class="pd-info" style="order: {{ info_order }}; padding: {{ section.settings.panel_padding }}px; background: {{ section.settings.info_bg_color }};">
+
+      {%- if section.settings.brand_label != blank -%}
+        <p class="pd-brand" style="color: {{ section.settings.brand_color }}; font-size: {{ section.settings.brand_size }}px;">{{ section.settings.brand_label }}</p>
+      {%- endif -%}
+
+      <h1 class="pd-title" style="color: {{ section.settings.title_color }}; font-size: {{ section.settings.title_size }}px;">{{ product.title }}</h1>
+
+      {%- if section.settings.show_rating -%}
+        <div class="pd-rating">
+          <span class="pd-stars">★★★★★</span>
+          <span style="color: {{ section.settings.desc_color }}; font-size: {{ section.settings.desc_size }}px;">{{ section.settings.rating_text }}</span>
+        </div>
+      {%- endif -%}
+
+      <!-- Blocks before price (badges etc) -->
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'badge' -%}
+          <span class="pd-badge" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};">{{ block.settings.label }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- if section.settings.short_desc != blank -%}
+        <p class="pd-short-desc" style="color: {{ section.settings.desc_color }}; font-size: {{ section.settings.desc_size }}px;">{{ section.settings.short_desc }}</p>
+      {%- endif -%}
+
+      <!-- Blocks in info panel (feature list, trust row) -->
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'feature_list' -%}
+          <ul class="pd-features" {{ block.shopify_attributes }} style="font-size: {{ block.settings.size }}px; color: {{ block.settings.text_color }};">
+            {%- if block.settings.item1 != blank -%}<li><span style="color:{{ block.settings.icon_color }};">{{ block.settings.icon }}</span> {{ block.settings.item1 }}</li>{%- endif -%}
+            {%- if block.settings.item2 != blank -%}<li><span style="color:{{ block.settings.icon_color }};">{{ block.settings.icon }}</span> {{ block.settings.item2 }}</li>{%- endif -%}
+            {%- if block.settings.item3 != blank -%}<li><span style="color:{{ block.settings.icon_color }};">{{ block.settings.icon }}</span> {{ block.settings.item3 }}</li>{%- endif -%}
+            {%- if block.settings.item4 != blank -%}<li><span style="color:{{ block.settings.icon_color }};">{{ block.settings.icon }}</span> {{ block.settings.item4 }}</li>{%- endif -%}
+            {%- if block.settings.item5 != blank -%}<li><span style="color:{{ block.settings.icon_color }};">{{ block.settings.icon }}</span> {{ block.settings.item5 }}</li>{%- endif -%}
+            {%- if block.settings.item6 != blank -%}<li><span style="color:{{ block.settings.icon_color }};">{{ block.settings.icon }}</span> {{ block.settings.item6 }}</li>{%- endif -%}
+          </ul>
+        {%- endif -%}
+        {%- if block.type == 'trust_row' -%}
+          <div class="pd-trust" {{ block.shopify_attributes }} style="font-size: {{ block.settings.size }}px; color: {{ block.settings.text_color }};">
+            {%- if block.settings.item1 != blank -%}<span>{{ block.settings.icon }} {{ block.settings.item1 }}</span>{%- endif -%}
+            {%- if block.settings.item2 != blank -%}<span>{{ block.settings.icon }} {{ block.settings.item2 }}</span>{%- endif -%}
+            {%- if block.settings.item3 != blank -%}<span>{{ block.settings.icon }} {{ block.settings.item3 }}</span>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      <!-- Variants -->
+      {%- if product.variants.size > 1 -%}
+        <div class="pd-variants">
+          {%- for option in product.options_with_values -%}
+            <div class="pd-option">
+              <p class="pd-option-label" style="font-size: {{ section.settings.desc_size }}px;">{{ option.name }}</p>
+              <div class="pd-option-btns">
+                {%- for value in option.values -%}
+                  <button class="pd-option-btn" data-option-pos="{{ option.position }}" data-value="{{ value }}">{{ value }}</button>
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endfor -%}
+          <select name="id" style="display:none;" data-variant-select>
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}>{{ variant.title }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- endif -%}
+
+      <!-- Price display (shown on products without a subscription plan) -->
+      {%- unless has_selling_plans -%}
+        <p class="pd-price" id="pd-price-display" style="color: {{ section.settings.price_color }}; font-size: {{ section.settings.price_size }}px;">{{ product.price | money }}</p>
+      {%- endunless -%}
+
+      <!-- Viewers + stock urgency -->
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        {%- if section.settings.show_viewers -%}
+          <div class="pd-viewers">
+            <span class="pd-viewers-dot"></span>
+            <span><span class="pd-viewers-count">12</span> people viewing this right now</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stock_text != blank -%}
+          <div class="pd-stock">
+            <span class="pd-stock-dot"></span>
+            {{ section.settings.stock_text }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Product form: wraps app blocks + ATC so the subscription widget can inject selling_plan -->
+      {%- form 'product', product, id: 'pd-product-form', novalidate: true -%}
+        <input type="hidden" name="id" id="pd-form-variant-id" value="{{ product.selected_or_first_available_variant.id }}">
+
+        <!-- App blocks (Shopify Subscriptions widget sits here, inside the form) -->
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}
+            <div class="pd-app-block" {{ block.shopify_attributes }}>
+              {% render block %}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <!-- ATC -->
+        <div class="pd-atc-row">
+          {%- if section.settings.show_quantity -%}
+            <div class="pd-qty">
+              <button type="button" class="pd-qty-btn" data-qty="-">-</button>
+              <span class="pd-qty-val" id="pd-qty">1</span>
+              <button type="button" class="pd-qty-btn" data-qty="+">+</button>
+            </div>
+          {%- endif -%}
+          <button type="submit" class="pd-atc-btn" id="pd-atc-btn" style="background: {{ section.settings.btn_color }}; color: {{ section.settings.btn_text_color }}; font-size: {{ section.settings.btn_size }}px;">
+            {{ section.settings.atc_text | default: 'ADD TO CART' }}
+          </button>
+        </div>
+      {%- endform -%}
+
+      {%- if section.settings.guarantee != blank -%}
+        <p class="pd-guarantee" style="color: {{ section.settings.desc_color }}; font-size: {{ section.settings.desc_size }}px;">{{ section.settings.guarantee_icon }} {{ section.settings.guarantee }}</p>
+      {%- endif -%}
+
+      <!-- Accordion blocks -->
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'accordion' -%}
+          <details class="pd-accordion" {{ block.shopify_attributes }}>
+            <summary class="pd-accordion-hd" style="color: {{ section.settings.title_color }};">
+              {{ block.settings.label }}
+              <span class="pd-accordion-icon">+</span>
+            </summary>
+            <div class="pd-accordion-body" style="color: {{ section.settings.desc_color }}; font-size: {{ section.settings.desc_size }}px;">{{ block.settings.content }}</div>
+          </details>
+        {%- endif -%}
+        {%- if block.type == 'custom_text' -%}
+          <div class="pd-custom-text rte" {{ block.shopify_attributes }} style="font-size: {{ block.settings.size }}px; color: {{ block.settings.text_color }};">{{ block.settings.content }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+{%- if section.settings.show_sticky -%}
+  <div class="pd-sticky-bar" id="pd-sticky-bar" style="background: {{ section.settings.info_bg_color }};">
+    <div class="pd-sticky-inner">
+      <div class="pd-sticky-info">
+        {%- if product.featured_image -%}<img class="pd-sticky-img" src="{{ product.featured_image | image_url: width: 80 }}" alt="">{%- endif -%}
+        <div>
+          <p class="pd-sticky-title" style="color: {{ section.settings.title_color }};">{{ product.title }}</p>
+          <p class="pd-sticky-price" id="pd-sticky-price-display" style="color: {{ section.settings.price_color }};">{{ product.price | money }}</p>
+        </div>
+      </div>
+      <button class="pd-sticky-btn" id="pd-sticky-atc" data-add-to-cart data-variant-id="{{ product.selected_or_first_available_variant.id }}" style="background: {{ section.settings.btn_color }}; color: {{ section.settings.btn_text_color }};">
+        {{ section.settings.atc_text | default: 'ADD TO CART' }}
+      </button>
+    </div>
+  </div>
+{%- endif -%}
+
+<!-- BELOW FOLD BLOCKS -->
+{%- for block in section.blocks -%}
+  {%- if block.type == 'feature_strip' -%}
+    <div class="pd-feature-strip" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }}; padding: {{ block.settings.padding }}px 0;">
+      <div class="pd-strip-inner">
+        {%- if block.settings.item1 != blank -%}<div class="pd-strip-item" style="color: {{ block.settings.text_color }};"><span>{{ block.settings.icon1 }}</span><span style="font-size: {{ block.settings.size }}px;">{{ block.settings.item1 }}</span></div>{%- endif -%}
+        {%- if block.settings.item2 != blank -%}<div class="pd-strip-item" style="color: {{ block.settings.text_color }};"><span>{{ block.settings.icon2 }}</span><span style="font-size: {{ block.settings.size }}px;">{{ block.settings.item2 }}</span></div>{%- endif -%}
+        {%- if block.settings.item3 != blank -%}<div class="pd-strip-item" style="color: {{ block.settings.text_color }};"><span>{{ block.settings.icon3 }}</span><span style="font-size: {{ block.settings.size }}px;">{{ block.settings.item3 }}</span></div>{%- endif -%}
+        {%- if block.settings.item4 != blank -%}<div class="pd-strip-item" style="color: {{ block.settings.text_color }};"><span>{{ block.settings.icon4 }}</span><span style="font-size: {{ block.settings.size }}px;">{{ block.settings.item4 }}</span></div>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if block.type == 'image_text' -%}
+    {%- if block.settings.img_right -%}
+      {%- assign it_img_order = 2 -%}
+      {%- assign it_txt_order = 1 -%}
+    {%- else -%}
+      {%- assign it_img_order = 1 -%}
+      {%- assign it_txt_order = 2 -%}
+    {%- endif -%}
+    <div class="pd-image-text" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }};">
+      <div class="pd-it-img" style="background: {{ block.settings.img_bg }}; order: {{ it_img_order }};">
+        {%- if block.settings.image != blank -%}<img src="{{ block.settings.image | image_url: width: 900 }}" alt="{{ block.settings.image.alt | escape }}" loading="lazy">{%- endif -%}
+      </div>
+      <div class="pd-it-text" style="padding: {{ block.settings.padding }}px; order: {{ it_txt_order }};">
+        {%- if block.settings.eyebrow != blank -%}<p class="pd-it-eyebrow" style="color: {{ block.settings.accent_color }};">{{ block.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="pd-it-heading" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.heading_size }}px;">{{ block.settings.heading }}</h2>
+        {%- if block.settings.body != blank -%}<div class="pd-it-body rte" style="color: {{ block.settings.text_color }}; font-size: {{ block.settings.text_size }}px;">{{ block.settings.body }}</div>{%- endif -%}
+        {%- if block.settings.btn_label != blank -%}<a href="{{ block.settings.btn_url | default: '/collections/all' }}" class="btn" style="background: {{ block.settings.btn_color }}; color: {{ block.settings.btn_text_color }};">{{ block.settings.btn_label }}</a>{%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+  {%- if block.type == 'spacer' -%}
+    <div {{ block.shopify_attributes }} style="height: {{ block.settings.height }}px; background: {{ block.settings.bg_color }};"></div>
+  {%- endif -%}
+
+  {%- if block.type == 'bundle' -%}
+    <div class="pd-bundle" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};">
+      <div class="pd-bundle-inner">
+        <div class="pd-bundle-header">
+          {%- if block.settings.heading != blank -%}
+            <h2 class="pd-bundle-heading" style="color: {{ block.settings.text_color }};">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if block.settings.subtext != blank -%}
+            <p class="pd-bundle-sub" style="color: {{ block.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ block.settings.subtext }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="pd-bundle-products">
+          <!-- Product 1 -->
+          <div class="pd-bundle-product">
+            {%- if block.settings.p1_image != blank -%}
+              <div class="pd-bundle-img"><img src="{{ block.settings.p1_image | image_url: width: 400 }}" alt="{{ block.settings.p1_title | escape }}" loading="lazy"></div>
+            {%- endif -%}
+            <p class="pd-bundle-product-title" style="color: {{ block.settings.text_color }};">{{ block.settings.p1_title }}</p>
+            <p class="pd-bundle-product-price" style="color: {{ block.settings.accent_color }};">{{ block.settings.p1_price }}</p>
+          </div>
+
+          <div class="pd-bundle-plus" style="color: {{ block.settings.accent_color }};">+</div>
+
+          <!-- Product 2 -->
+          <div class="pd-bundle-product">
+            {%- if block.settings.p2_image != blank -%}
+              <div class="pd-bundle-img"><img src="{{ block.settings.p2_image | image_url: width: 400 }}" alt="{{ block.settings.p2_title | escape }}" loading="lazy"></div>
+            {%- endif -%}
+            <p class="pd-bundle-product-title" style="color: {{ block.settings.text_color }};">{{ block.settings.p2_title }}</p>
+            <p class="pd-bundle-product-price" style="color: {{ block.settings.accent_color }};">{{ block.settings.p2_price }}</p>
+          </div>
+        </div>
+
+        <div class="pd-bundle-pricing">
+          {%- if block.settings.bundle_label != blank -%}
+            <p class="pd-bundle-label" style="color: {{ block.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ block.settings.bundle_label }}</p>
+          {%- endif -%}
+          <div class="pd-bundle-price-row">
+            {%- if block.settings.bundle_price != blank -%}
+              <span class="pd-bundle-price" style="color: {{ block.settings.text_color }};">{{ block.settings.bundle_price }}</span>
+            {%- endif -%}
+            {%- if block.settings.bundle_savings != blank -%}
+              <span class="pd-bundle-savings" style="background: {{ block.settings.accent_color }}; color: #ffffff;">{{ block.settings.bundle_savings }}</span>
+            {%- endif -%}
+          </div>
+        </div>
+
+        <button
+          class="pd-bundle-atc btn"
+          style="background: {{ block.settings.btn_color }}; color: {{ block.settings.btn_text_color }};"
+          data-bundle-atc
+          data-variant1="{{ block.settings.p1_variant_id }}"
+          data-variant2="{{ block.settings.p2_variant_id }}"
+        >
+          {{ block.settings.btn_label | default: 'Add Bundle to Cart' }}
+        </button>
+      </div>
+    </div>
+
+    <script>
+    (function(){
+      var bundleBtns = document.querySelectorAll('[data-bundle-atc]');
+      bundleBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var v1 = this.dataset.variant1;
+          var v2 = this.dataset.variant2;
+          if (!v1 && !v2) return;
+          var orig = this.textContent;
+          this.disabled = true;
+          this.textContent = 'Adding...';
+          var self = this;
+
+          function addItem(variantId) {
+            if (!variantId) return Promise.resolve();
+            return fetch('/cart/add.js', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: parseInt(variantId), quantity: 1 })
+            });
+          }
+
+          addItem(v1)
+            .then(function() { return addItem(v2); })
+            .then(function() { return fetch('/cart.js'); })
+            .then(function(r) { return r.json(); })
+            .then(function(cart) {
+              var count = document.getElementById('cart-count');
+              if (count) count.textContent = cart.item_count;
+              var drawerBtn = document.querySelector('[data-cart-open]');
+              if (drawerBtn) drawerBtn.click();
+            })
+            .catch(function() { alert('Could not add bundle to cart. Please try again.'); })
+            .finally(function() {
+              self.disabled = false;
+              self.textContent = orig;
+            });
+        });
+      });
+    })();
+    </script>
+  {%- endif -%}
+
+  {%- if block.type == 'magazine_spread' -%}
+    {%- if block.settings.image_side == 'left' -%}
+      {%- assign mag_img_order = 1 -%}
+      {%- assign mag_txt_order = 2 -%}
+    {%- else -%}
+      {%- assign mag_img_order = 2 -%}
+      {%- assign mag_txt_order = 1 -%}
+    {%- endif -%}
+    <div class="pd-magazine" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};">
+
+      <!-- Text side -->
+      <div class="pd-mag-left" style="order: {{ mag_txt_order }};">
+        {%- if block.settings.eyebrow != blank -%}
+          <p class="pd-mag-eyebrow">{{ block.settings.eyebrow }}</p>
+        {%- endif -%}
+        <blockquote class="pd-mag-quote" style="color: {{ block.settings.text_color }};">{{ block.settings.quote }}</blockquote>
+        {%- if block.settings.attribution != blank -%}
+          <p class="pd-mag-attribution">{{ block.settings.attribution }}</p>
+        {%- endif -%}
+        {%- if block.settings.cta_label != blank -%}
+          <div class="pd-mag-cta">
+            <a href="{{ block.settings.cta_url | default: '/collections/all' }}" class="btn" style="background: {{ block.settings.cta_bg }}; color: {{ block.settings.cta_text_color }};">{{ block.settings.cta_label }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Image collage side -->
+      <div class="pd-mag-right" style="order: {{ mag_img_order }};">
+        {%- if block.settings.img1 != blank -%}
+          <div class="pd-mag-img pd-mag-img--tall">
+            <img src="{{ block.settings.img1 | image_url: width: 900 }}" alt="{{ block.settings.img1.alt | escape }}" loading="lazy">
+          </div>
+        {%- else -%}
+          <div class="pd-mag-img pd-mag-img--tall pd-mag-img--placeholder" style="background: {{ block.settings.img_bg }};">IMAGE 1</div>
+        {%- endif -%}
+        {%- if block.settings.img2 != blank -%}
+          <div class="pd-mag-img pd-mag-img--sm">
+            <img src="{{ block.settings.img2 | image_url: width: 600 }}" alt="{{ block.settings.img2.alt | escape }}" loading="lazy">
+          </div>
+        {%- else -%}
+          <div class="pd-mag-img pd-mag-img--sm pd-mag-img--placeholder" style="background: {{ block.settings.img_bg }};">IMAGE 2</div>
+        {%- endif -%}
+        {%- if block.settings.img3 != blank -%}
+          <div class="pd-mag-img pd-mag-img--sm">
+            <img src="{{ block.settings.img3 | image_url: width: 600 }}" alt="{{ block.settings.img3.alt | escape }}" loading="lazy">
+          </div>
+        {%- else -%}
+          <div class="pd-mag-img pd-mag-img--sm pd-mag-img--placeholder" style="background: {{ block.settings.img_bg }}; opacity: 0.5;">IMAGE 3</div>
+        {%- endif -%}
+      </div>
+
+    </div>
+  {%- endif -%}
+
+  {%- if block.type == 'product_testimonials' -%}
+    <div class="pd-prod-tests" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};">
+      <div class="pd-prod-tests-inner">
+
+        <!-- Header row: aggregate + heading -->
+        <div class="pd-prod-tests-hd">
+          <div class="pd-agg-score">
+            <span class="pd-agg-num" style="color: {{ block.settings.text_color }};">{{ block.settings.aggregate_score | default: '4.9' }}</span>
+            <div class="pd-agg-right">
+              <div class="pd-agg-stars">★★★★★</div>
+              <div class="pd-agg-count">{{ block.settings.aggregate_label | default: '2,000+ verified reviews' }}</div>
+            </div>
+          </div>
+          <h2 class="pd-tests-heading">{{ block.settings.heading | default: 'What real athletes say' }}</h2>
+        </div>
+
+        <!-- Cards -->
+        <div class="pd-tests-grid">
+          {%- for i in (1..3) -%}
+            {%- assign q_key  = 'q' | append: i -%}
+            {%- assign n_key  = 'name' | append: i -%}
+            {%- assign r_key  = 'role' | append: i -%}
+            {%- assign av_key = 'avatar_color' | append: i -%}
+            {%- if block.settings[q_key] != blank -%}
+              {%- assign initials = block.settings[n_key] | split: ' ' -%}
+              {%- assign init_str = '' -%}
+              {%- for word in initials limit: 2 -%}{%- assign init_str = init_str | append: word | slice: 0 -%}{%- endfor -%}
+              <div class="pd-test-card" style="background: {{ block.settings.card_bg }}; color: {{ block.settings.text_color }};">
+                <div class="pd-test-card-stars">★★★★★</div>
+                <p class="pd-test-card-quote">{{ block.settings[q_key] }}</p>
+                <div class="pd-test-card-footer">
+                  <div class="pd-test-card-avatar" style="background: {{ block.settings[av_key] | default: 'var(--brand-light)' }}; color: {{ block.settings.text_color }};">{{ init_str }}</div>
+                  <div>
+                    <p class="pd-test-card-name">{{ block.settings[n_key] }}</p>
+                    {%- if block.settings[r_key] != blank -%}<p class="pd-test-card-role">{{ block.settings[r_key] }}</p>{%- endif -%}
+                  </div>
+                  <span class="pd-test-card-verified">✓ Verified</span>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if block.type == 'faq_section' -%}
+    <div class="pd-faq" {{ block.shopify_attributes }} style="background: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};">
+
+      <!-- Left: sticky headline + CTA -->
+      <div class="pd-faq-left">
+        {%- if block.settings.eyebrow != blank -%}
+          <p class="pd-faq-eyebrow">{{ block.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="pd-faq-heading">{{ block.settings.heading | default: 'Got questions?' }}</h2>
+        {%- if block.settings.sub != blank -%}
+          <p class="pd-faq-sub">{{ block.settings.sub }}</p>
+        {%- endif -%}
+        {%- if block.settings.cta_label != blank -%}
+          <a href="{{ block.settings.cta_url | default: '/collections/all' }}" class="btn btn-brand">{{ block.settings.cta_label }}</a>
+        {%- endif -%}
+      </div>
+
+      <!-- Right: accordion FAQs -->
+      <div class="pd-faq-right">
+        {%- for i in (1..7) -%}
+          {%- assign q_key = 'q' | append: i -%}
+          {%- assign a_key = 'a' | append: i -%}
+          {%- if block.settings[q_key] != blank -%}
+            <details class="pd-faq-item">
+              <summary class="pd-faq-q" style="color: {{ block.settings.text_color }};">
+                {{ block.settings[q_key] }}
+                <span class="pd-faq-icon" style="color: {{ block.settings.text_color }};">+</span>
+              </summary>
+              <div class="pd-faq-a" style="color: {{ block.settings.text_color }};">{{ block.settings[a_key] }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+    </div>
+  {%- endif -%}
+
+{%- endfor -%}
+
+<script>
+(function(){
+  // Variant data
+  var variants = {{ product.variants | json }};
+  var currentVariantId = {{ product.selected_or_first_available_variant.id }};
+
+  // Gallery thumbs
+  var thumbs = document.querySelectorAll('.pd-thumb-v');
+  var mainPhoto = document.getElementById('pd-main-photo');
+  for (var i = 0; i < thumbs.length; i++) {
+    thumbs[i].addEventListener('click', function(){
+      if (mainPhoto) mainPhoto.src = this.dataset.src;
+      for (var j = 0; j < thumbs.length; j++) thumbs[j].classList.remove('is-active');
+      this.classList.add('is-active');
+    });
+  }
+
+  // Quantity
+  var qtyEl = document.getElementById('pd-qty');
+  var qtyBtns = document.querySelectorAll('[data-qty]');
+  for (var i = 0; i < qtyBtns.length; i++) {
+    qtyBtns[i].addEventListener('click', function(){
+      if (!qtyEl) return;
+      var v = parseInt(qtyEl.textContent) || 1;
+      qtyEl.textContent = this.dataset.qty === '+' ? v + 1 : Math.max(1, v - 1);
+    });
+  }
+
+  // Sticky bar
+  var atcBtn = document.getElementById('pd-atc-btn');
+  var stickyBar = document.getElementById('pd-sticky-bar');
+  if (atcBtn && stickyBar && window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      stickyBar.classList.toggle('is-visible', !entries[0].isIntersecting);
+    }).observe(atcBtn);
+  }
+
+  // Accordions (product info panel)
+  document.querySelectorAll('.pd-accordion').forEach(function(el){
+    el.addEventListener('toggle', function(){
+      var icon = this.querySelector('.pd-accordion-icon');
+      if (icon) icon.textContent = this.open ? '-' : '+';
+    });
+  });
+
+  // FAQ accordions (below fold)
+  document.querySelectorAll('.pd-faq-item').forEach(function(el){
+    el.addEventListener('toggle', function(){
+      var icon = this.querySelector('.pd-faq-icon');
+      if (icon) icon.textContent = this.open ? '×' : '+';
+    });
+  });
+
+  // Variant selectors
+  var optBtns = document.querySelectorAll('.pd-option-btn');
+  var variantSel = document.querySelector('[data-variant-select]');
+  for (var i = 0; i < optBtns.length; i++) {
+    optBtns[i].addEventListener('click', function(){
+      var siblings = this.closest('.pd-option-btns').querySelectorAll('.pd-option-btn');
+      for (var j = 0; j < siblings.length; j++) siblings[j].classList.remove('is-selected');
+      this.classList.add('is-selected');
+      if (!variantSel) return;
+      var selected = document.querySelectorAll('[data-option-pos].is-selected');
+      for (var v = 0; v < variants.length; v++) {
+        var match = true;
+        for (var s = 0; s < selected.length; s++) {
+          if (variants[v]['option' + selected[s].dataset.optionPos] !== selected[s].dataset.value) { match = false; break; }
+        }
+        if (match) {
+          currentVariantId = variants[v].id;
+          variantSel.value = variants[v].id;
+          updateAllATCButtons();
+          updatePriceDisplay(variants[v]);
+          break;
+        }
+      }
+    });
+  }
+  var firstBtns = document.querySelectorAll('.pd-option');
+  for (var i = 0; i < firstBtns.length; i++) {
+    var first = firstBtns[i].querySelector('.pd-option-btn');
+    if (first) first.classList.add('is-selected');
+  }
+
+  // Format money (cents → currency string)
+  var moneyFormat = {{ shop.money_format | json }};
+  function formatMoney(cents) {
+    cents = parseInt(cents) || 0;  // guard against NaN / empty strings
+    if (typeof Shopify !== 'undefined' && Shopify.formatMoney) return Shopify.formatMoney(cents, moneyFormat);
+    var amount = (cents / 100).toFixed(2);
+    return moneyFormat.replace(/\{\{amount\}\}/g, amount).replace(/\{\{amount_no_decimals\}\}/g, Math.round(cents/100));
+  }
+
+  // Update price display when variant changes
+  function updatePriceDisplay(variant) {
+    var oneTimePrice = variant ? variant.price : (variants.find(function(v){ return v.id == currentVariantId; }) || {}).price || 0;
+    var simplePriceEl = document.getElementById('pd-price-display');
+    if (simplePriceEl) simplePriceEl.textContent = formatMoney(oneTimePrice);
+    var stickyPriceEl = document.getElementById('pd-sticky-price-display');
+    if (stickyPriceEl) stickyPriceEl.textContent = formatMoney(oneTimePrice);
+  }
+
+  // Keep hidden variant input in sync when variant selector changes
+  function updateAllATCButtons() {
+    var formVariantInput = document.getElementById('pd-form-variant-id');
+    if (formVariantInput) formVariantInput.value = currentVariantId;
+    // also update sticky bar button data attr
+    var stickyBtn = document.getElementById('pd-sticky-atc');
+    if (stickyBtn) stickyBtn.dataset.variantId = currentVariantId;
+  }
+
+  // AJAX add to cart — opens drawer instead of page reload
+  function ajaxAddToCart(body, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = 'Adding...'; }
+    fetch('/cart/add.js', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) })
+      .then(function(){ return fetch('/cart.js'); })
+      .then(function(r){ return r.json(); })
+      .then(function(cart){
+        var count = document.getElementById('cart-count');
+        if (count) count.textContent = cart.item_count;
+        var drawerBtn = document.querySelector('[data-cart-open]');
+        if (drawerBtn) drawerBtn.click();
+      })
+      .finally(function(){
+        if (btn) { btn.disabled = false; btn.textContent = btn.dataset.origText || '{{ section.settings.atc_text | default: "ADD TO CART" | escape }}'; }
+      });
+  }
+
+  // Intercept product form submit — reads selling_plan injected by Shopify Subscriptions widget
+  var productForm = document.getElementById('pd-product-form');
+  if (productForm) {
+    productForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var variantInput = productForm.querySelector('[name="id"]');
+      var planInput = productForm.querySelector('[name="selling_plan"]');
+      var id = parseInt((variantInput && variantInput.value) || currentVariantId);
+      var qty = qtyEl ? parseInt(qtyEl.textContent) || 1 : 1;
+      var body = { id: id, quantity: qty };
+      if (planInput && planInput.value) body.selling_plan = parseInt(planInput.value);
+      var submitBtn = productForm.querySelector('[type="submit"]');
+      if (submitBtn && !submitBtn.dataset.origText) submitBtn.dataset.origText = submitBtn.textContent;
+      ajaxAddToCart(body, submitBtn);
+    });
+  }
+
+  // Sticky bar ATC (still uses data-add-to-cart, no selling plan needed there)
+  var stickyAtcBtn = document.getElementById('pd-sticky-atc');
+  if (stickyAtcBtn) {
+    stickyAtcBtn.addEventListener('click', function(){
+      ajaxAddToCart({ id: currentVariantId, quantity: 1 });
+    });
+  }
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "settings": [
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "color", "id": "bg_color", "label": "Page background", "default": "#ffffff" },
+    { "type": "color", "id": "img_bg_color", "label": "Image background", "default": "#c6dfe5" },
+    { "type": "color", "id": "info_bg_color", "label": "Info panel background", "default": "#ffffff" },
+    { "type": "range", "id": "panel_padding", "label": "Info panel padding", "min": 16, "max": 100, "step": 4, "unit": "px", "default": 52 },
+    { "type": "image_picker", "id": "img1", "label": "Product image 1" },
+    { "type": "image_picker", "id": "img2", "label": "Product image 2" },
+    { "type": "image_picker", "id": "img3", "label": "Product image 3" },
+    { "type": "image_picker", "id": "img4", "label": "Product image 4" },
+    { "type": "text", "id": "brand_label", "label": "Brand label", "default": "Trickle" },
+    { "type": "color", "id": "brand_color", "label": "Brand label color", "default": "#ff4b00" },
+    { "type": "range", "id": "brand_size", "label": "Brand label size", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 12 },
+    { "type": "color", "id": "title_color", "label": "Title color", "default": "#1c1c1a" },
+    { "type": "range", "id": "title_size", "label": "Title size", "min": 18, "max": 72, "step": 2, "unit": "px", "default": 36 },
+    { "type": "checkbox", "id": "show_rating", "label": "Show star rating", "default": true },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "default": "4.9 (200+ reviews)" },
+    { "type": "color", "id": "price_color", "label": "Price color", "default": "#1c1c1a" },
+    { "type": "range", "id": "price_size", "label": "Price size", "min": 14, "max": 36, "step": 1, "unit": "px", "default": 20 },
+    { "type": "textarea", "id": "short_desc", "label": "Short description", "default": "The electrolyte drink that actually works." },
+    { "type": "color", "id": "desc_color", "label": "Body text color", "default": "#5a5a58" },
+    { "type": "range", "id": "desc_size", "label": "Body text size", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "header", "content": "Add to Cart" },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "color", "id": "btn_color", "label": "Button color", "default": "#ff4b00" },
+    { "type": "color", "id": "btn_text_color", "label": "Button text color", "default": "#ffffff" },
+    { "type": "range", "id": "btn_size", "label": "Button text size", "min": 11, "max": 22, "step": 1, "unit": "px", "default": 14 },
+    { "type": "text", "id": "atc_text", "label": "Button text", "default": "ADD TO CART" },
+    { "type": "text", "id": "guarantee", "label": "Guarantee text", "default": "30-day money back guarantee." },
+    { "type": "text", "id": "guarantee_icon", "label": "Guarantee icon", "default": "✓" },
+    { "type": "checkbox", "id": "show_sticky", "label": "Show sticky bar", "default": true },
+    { "type": "header", "content": "Social proof" },
+    { "type": "checkbox", "id": "show_viewers", "label": "Show live viewers count", "default": true },
+    { "type": "text", "id": "stock_text", "label": "Low stock urgency text", "default": "Only 12 left in stock", "info": "Leave blank to hide." }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Text", "default": "Best Seller" },
+        { "type": "color", "id": "bg_color", "label": "Background", "default": "#ff4b00" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" }
+      ]
+    },
+    {
+      "type": "feature_list",
+      "name": "Feature list",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon", "default": "✓" },
+        { "type": "color", "id": "icon_color", "label": "Icon color", "default": "#ff4b00" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "range", "id": "size", "label": "Text size", "min": 11, "max": 20, "step": 1, "unit": "px", "default": 14 },
+        { "type": "text", "id": "item1", "label": "Item 1", "default": "Zero added sugar" },
+        { "type": "text", "id": "item2", "label": "Item 2", "default": "4 essential electrolytes" },
+        { "type": "text", "id": "item3", "label": "Item 3", "default": "No artificial flavours" },
+        { "type": "text", "id": "item4", "label": "Item 4 (optional)" },
+        { "type": "text", "id": "item5", "label": "Item 5 (optional)" },
+        { "type": "text", "id": "item6", "label": "Item 6 (optional)" }
+      ]
+    },
+    {
+      "type": "trust_row",
+      "name": "Trust badges",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon", "default": "✓" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "range", "id": "size", "label": "Size", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 12 },
+        { "type": "text", "id": "item1", "label": "Item 1", "default": "Free shipping" },
+        { "type": "text", "id": "item2", "label": "Item 2", "default": "30-day returns" },
+        { "type": "text", "id": "item3", "label": "Item 3", "default": "Secure checkout" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Ingredients" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Add your content here.</p>" }
+      ]
+    },
+    {
+      "type": "custom_text",
+      "name": "Custom text",
+      "settings": [
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Additional info.</p>" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "range", "id": "size", "label": "Size", "min": 11, "max": 20, "step": 1, "unit": "px", "default": 14 }
+      ]
+    },
+    {
+      "type": "feature_strip",
+      "name": "Feature strip",
+      "settings": [
+        { "type": "color", "id": "bg_color", "label": "Background", "default": "#ff4b00" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+        { "type": "range", "id": "size", "label": "Text size", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 13 },
+        { "type": "range", "id": "padding", "label": "Padding", "min": 12, "max": 80, "step": 4, "unit": "px", "default": 28 },
+        { "type": "text", "id": "icon1", "label": "Icon 1", "default": "⚡" },
+        { "type": "text", "id": "item1", "label": "Item 1", "default": "FAST HYDRATION" },
+        { "type": "text", "id": "icon2", "label": "Icon 2", "default": "🌿" },
+        { "type": "text", "id": "item2", "label": "Item 2", "default": "CLEAN INGREDIENTS" },
+        { "type": "text", "id": "icon3", "label": "Icon 3", "default": "❌" },
+        { "type": "text", "id": "item3", "label": "Item 3", "default": "ZERO SUGAR" },
+        { "type": "text", "id": "icon4", "label": "Icon 4", "default": "💧" },
+        { "type": "text", "id": "item4", "label": "Item 4", "default": "4 ELECTROLYTES" }
+      ]
+    },
+    {
+      "type": "image_text",
+      "name": "Image and text",
+      "settings": [
+        { "type": "checkbox", "id": "img_right", "label": "Image on right", "default": false },
+        { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" },
+        { "type": "color", "id": "img_bg", "label": "Image background", "default": "#c6dfe5" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow text", "default": "THE SCIENCE" },
+        { "type": "color", "id": "accent_color", "label": "Eyebrow color", "default": "#ff4b00" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Hydration that actually works." },
+        { "type": "range", "id": "heading_size", "label": "Heading size", "min": 20, "max": 60, "step": 2, "unit": "px", "default": 36 },
+        { "type": "richtext", "id": "body", "label": "Body text", "default": "<p>Add your content here.</p>" },
+        { "type": "range", "id": "text_size", "label": "Text size", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "range", "id": "padding", "label": "Padding", "min": 24, "max": 120, "step": 8, "unit": "px", "default": 64 },
+        { "type": "text", "id": "btn_label", "label": "Button text (optional)" },
+        { "type": "url", "id": "btn_url", "label": "Button URL" },
+        { "type": "color", "id": "btn_color", "label": "Button color", "default": "#ff4b00" },
+        { "type": "color", "id": "btn_text_color", "label": "Button text color", "default": "#ffffff" }
+      ]
+    },
+    {
+      "type": "spacer",
+      "name": "Spacer",
+      "settings": [
+        { "type": "range", "id": "height", "label": "Height", "min": 8, "max": 120, "step": 8, "unit": "px", "default": 40 },
+        { "type": "color", "id": "bg_color", "label": "Background", "default": "#ffffff" }
+      ]
+    },
+    {
+      "type": "magazine_spread",
+      "name": "Magazine Spread",
+      "settings": [
+        { "type": "select", "id": "image_side", "label": "Image collage side", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
+        { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "AS FEATURED IN" },
+        { "type": "textarea", "id": "quote", "label": "Quote / statement", "default": "\"The electrolyte brand rewriting the rules of hydration.\"" },
+        { "type": "text", "id": "attribution", "label": "Attribution", "default": "Outdoor Magazine, 2025" },
+        { "type": "text", "id": "cta_label", "label": "CTA button text (optional)", "default": "Shop Now" },
+        { "type": "url", "id": "cta_url", "label": "CTA button URL" },
+        { "type": "color", "id": "cta_bg", "label": "CTA button color", "default": "#ff4b00" },
+        { "type": "color", "id": "cta_text_color", "label": "CTA text color", "default": "#ffffff" },
+        { "type": "color", "id": "img_bg", "label": "Image placeholder colour", "default": "#c6dfe5" },
+        { "type": "image_picker", "id": "img1", "label": "Image 1 (large left column)" },
+        { "type": "image_picker", "id": "img2", "label": "Image 2 (top right)" },
+        { "type": "image_picker", "id": "img3", "label": "Image 3 (bottom right)" }
+      ]
+    },
+    {
+      "type": "product_testimonials",
+      "name": "Product Testimonials",
+      "settings": [
+        { "type": "color", "id": "bg_color", "label": "Background color", "default": "#f7f7f6" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "color", "id": "card_bg", "label": "Card background", "default": "#ffffff" },
+        { "type": "text", "id": "heading", "label": "Section heading", "default": "What real athletes say" },
+        { "type": "text", "id": "aggregate_score", "label": "Aggregate score", "default": "4.9" },
+        { "type": "text", "id": "aggregate_label", "label": "Review count label", "default": "2,000+ verified reviews" },
+        { "type": "header", "content": "Review 1" },
+        { "type": "textarea", "id": "q1", "label": "Quote", "default": "I've tried every electrolyte on the market. Trickle is the only one that doesn't taste like a science experiment. Clean, fast, no crash." },
+        { "type": "text", "id": "name1", "label": "Name", "default": "Maya R." },
+        { "type": "text", "id": "role1", "label": "Role / location", "default": "Marathon runner · Portland, OR" },
+        { "type": "color", "id": "avatar_color1", "label": "Avatar colour", "default": "#fff2ec" },
+        { "type": "header", "content": "Review 2" },
+        { "type": "textarea", "id": "q2", "label": "Quote", "default": "My coach asked what I changed. Two packets in my bag at all times now. The bottle is the nicest I've ever owned." },
+        { "type": "text", "id": "name2", "label": "Name", "default": "Dre M." },
+        { "type": "text", "id": "role2", "label": "Role / location", "default": "CrossFit athlete · Austin, TX" },
+        { "type": "color", "id": "avatar_color2", "label": "Avatar colour", "default": "#c6dfe5" },
+        { "type": "header", "content": "Review 3" },
+        { "type": "textarea", "id": "q3", "label": "Quote", "default": "Finally a hydration brand designed for people who actually train. No junk, no gimmicks. Just works every single time." },
+        { "type": "text", "id": "name3", "label": "Name", "default": "Jess T." },
+        { "type": "text", "id": "role3", "label": "Role / location", "default": "Triathlete · Brighton, UK" },
+        { "type": "color", "id": "avatar_color3", "label": "Avatar colour", "default": "#fff2ec" }
+      ]
+    },
+    {
+      "type": "bundle",
+      "name": "Bundle offer",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Complete the Set" },
+        { "type": "text", "id": "subtext", "label": "Subtext", "default": "Bundle and save on both Trickle products." },
+        { "type": "color", "id": "bg_color", "label": "Background color", "default": "#f7f7f6" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#ff4b00" },
+        { "type": "header", "content": "Product 1" },
+        { "type": "image_picker", "id": "p1_image", "label": "Product 1 image" },
+        { "type": "text", "id": "p1_title", "label": "Product 1 title", "default": "Trickle Electrolyte Powder" },
+        { "type": "text", "id": "p1_price", "label": "Product 1 price", "default": "£24.99" },
+        { "type": "text", "id": "p1_variant_id", "label": "Product 1 variant ID", "info": "Paste the Shopify variant ID to enable add-to-cart." },
+        { "type": "header", "content": "Product 2" },
+        { "type": "image_picker", "id": "p2_image", "label": "Product 2 image" },
+        { "type": "text", "id": "p2_title", "label": "Product 2 title", "default": "Trickle Bottle" },
+        { "type": "text", "id": "p2_price", "label": "Product 2 price", "default": "£24.99" },
+        { "type": "text", "id": "p2_variant_id", "label": "Product 2 variant ID", "info": "Paste the Shopify variant ID to enable add-to-cart." },
+        { "type": "header", "content": "Bundle pricing" },
+        { "type": "text", "id": "bundle_label", "label": "Bundle label", "default": "Bundle price" },
+        { "type": "text", "id": "bundle_price", "label": "Bundle price", "default": "£39.99" },
+        { "type": "text", "id": "bundle_savings", "label": "Savings label", "default": "Save £10" },
+        { "type": "header", "content": "Button" },
+        { "type": "text", "id": "btn_label", "label": "Button text", "default": "Add Bundle to Cart" },
+        { "type": "color", "id": "btn_color", "label": "Button color", "default": "#ff4b00" },
+        { "type": "color", "id": "btn_text_color", "label": "Button text color", "default": "#ffffff" }
+      ]
+    },
+    {
+      "type": "faq_section",
+      "name": "FAQ Section",
+      "settings": [
+        { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
+        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "FAQ" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Everything you need to know" },
+        { "type": "textarea", "id": "sub", "label": "Subtext", "default": "Still have questions? Drop us a message anytime." },
+        { "type": "text", "id": "cta_label", "label": "CTA button text", "default": "Shop Now" },
+        { "type": "url", "id": "cta_url", "label": "CTA URL" },
+        { "type": "header", "content": "Question 1" },
+        { "type": "text", "id": "q1", "label": "Question", "default": "What electrolytes are in Trickle?" },
+        { "type": "textarea", "id": "a1", "label": "Answer", "default": "Trickle contains sodium, potassium, magnesium and calcium — the four electrolytes your body actually loses when you sweat. No fillers, no artificial sweeteners. Just what you need." },
+        { "type": "header", "content": "Question 2" },
+        { "type": "text", "id": "q2", "label": "Question", "default": "How does it taste?" },
+        { "type": "textarea", "id": "a2", "label": "Answer", "default": "Clean and light — not sweet, not chalky. We engineered the flavour to complement water rather than overpower it. Most people describe it as 'what water should taste like'." },
+        { "type": "header", "content": "Question 3" },
+        { "type": "text", "id": "q3", "label": "Question", "default": "When should I drink it?" },
+        { "type": "textarea", "id": "a3", "label": "Answer", "default": "Before, during, or after exercise. First thing in the morning. During a long day at the office. Any time you need to feel sharp and hydrated. One sachet per 500ml of water is the sweet spot." },
+        { "type": "header", "content": "Question 4" },
+        { "type": "text", "id": "q4", "label": "Question", "default": "Is it suitable for everyday use?" },
+        { "type": "textarea", "id": "a4", "label": "Answer", "default": "Absolutely. Unlike sports drinks loaded with sugar and caffeine, Trickle is formulated for daily hydration. It's as comfortable at your desk as it is at mile 20 of a marathon." },
+        { "type": "header", "content": "Question 5" },
+        { "type": "text", "id": "q5", "label": "Question", "default": "What's your return policy?" },
+        { "type": "textarea", "id": "a5", "label": "Answer", "default": "We offer a 30-day satisfaction guarantee. If you're not happy for any reason, contact us and we'll make it right — no questions asked." },
+        { "type": "header", "content": "Question 6 (optional)" },
+        { "type": "text", "id": "q6", "label": "Question" },
+        { "type": "textarea", "id": "a6", "label": "Answer" },
+        { "type": "header", "content": "Question 7 (optional)" },
+        { "type": "text", "id": "q7", "label": "Question" },
+        { "type": "textarea", "id": "a7", "label": "Answer" }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [{ "name": "Product Detail" }]
+}
+{% endschema %}

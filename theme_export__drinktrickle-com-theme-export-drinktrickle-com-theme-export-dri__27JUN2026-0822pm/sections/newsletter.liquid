@@ -1,0 +1,32 @@
+<section class="newsletter" style="background: {{ section.settings.bg_color }};">
+  <div class="container">
+    <h2 style="color: {{ section.settings.text_color }};">{{ section.settings.heading | default: 'JOIN THE DRIP' }}</h2>
+    <p class="newsletter-sub" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.5 }};">{{ section.settings.subtext | default: 'New drops, honest tips, zero spam.' }}</p>
+    {%- form 'customer', id: 'newsletter-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-row" style="border-color: {{ section.settings.text_color | color_modify: 'alpha', 0.15 }};">
+        <input class="newsletter-email" type="email" name="contact[email]" placeholder="your@email.com" required autocomplete="email" aria-label="Email address" style="color: {{ section.settings.text_color }};">
+        <button class="newsletter-submit" type="submit" style="background: {{ section.settings.btn_color }}; color: {{ section.settings.btn_text_color }};">{{ section.settings.btn | default: "I'M IN" }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter-ok" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">You're in. Welcome to the drip.</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "btn_color", "label": "Button color", "default": "#ff4b00" },
+    { "type": "color", "id": "btn_text_color", "label": "Button text color", "default": "#1c1c1a" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "JOIN THE DRIP" },
+    { "type": "text", "id": "subtext", "label": "Subtext", "default": "New drops, honest tips, zero spam." },
+    { "type": "text", "id": "btn", "label": "Button text", "default": "I'M IN" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

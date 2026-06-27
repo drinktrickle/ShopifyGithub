@@ -1,0 +1,49 @@
+<section class="products-section" style="background: {{ section.settings.bg_color }};">
+  <div class="container">
+    <h2 style="color: {{ section.settings.text_color }};">{{ section.settings.heading | default: 'THE LINEUP' }}</h2>
+    <div class="products-grid">
+      {%- for product in collections.all.products limit: 2 -%}
+        {%- render 'product-card', product: product -%}
+      {%- else -%}
+        <div class="product-card">
+          <div class="pc-image">
+            <div class="pc-placeholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 2c0 0-7 5-7 10a7 7 0 0014 0C19 7 12 2 12 2z"/></svg>
+              <span>Add products in Shopify Admin</span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <span class="pc-title">Electrolyte Powder</span>
+            <span class="pc-price">$29.99</span>
+            <a href="/collections/all" class="pc-atc">Shop Now</a>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="pc-image">
+            <div class="pc-placeholder">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M6 2h12l2 4v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6l2-4z"/><line x1="4" y1="6" x2="20" y2="6"/></svg>
+              <span>Add products in Shopify Admin</span>
+            </div>
+          </div>
+          <div class="pc-info">
+            <span class="pc-title">Trickle Bottle</span>
+            <span class="pc-price">$44.99</span>
+            <a href="/collections/all" class="pc-atc">Shop Now</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#f5f5f5" },
+    { "type": "color", "id": "text_color", "label": "Heading color", "default": "#1c1c1a" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "THE LINEUP" }
+  ],
+  "presets": [{ "name": "Featured Products" }]
+}
+{% endschema %}

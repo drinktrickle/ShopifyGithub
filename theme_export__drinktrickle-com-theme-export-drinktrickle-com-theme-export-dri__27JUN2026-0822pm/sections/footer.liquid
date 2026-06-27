@@ -1,0 +1,131 @@
+{%- assign flogo_h = section.settings.logo_height | default: 28 -%}
+{%- assign flogo_mw = section.settings.logo_max_width | default: 160 -%}
+
+<footer class="site-footer" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div>
+        <a href="{{ routes.root_url }}" class="footer-logo" style="color: {{ section.settings.text_color }};">
+          {%- if section.settings.logo != blank -%}
+            <img src="{{ section.settings.logo | image_url: width: 600 }}" alt="{{ section.settings.logo.alt | default: section.settings.brand_name | default: shop.name | escape }}" style="height: {{ flogo_h }}px; width: auto; max-width: {{ flogo_mw }}px; display: block;">
+          {%- else -%}
+            {{ section.settings.brand_name | default: shop.name }}
+          {%- endif -%}
+        </a>
+        <p class="footer-tagline" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.45 }};">{{ section.settings.tagline | default: 'Premium electrolytes. Two products. Zero BS.' }}</p>
+        {%- if section.settings.instagram_url != blank -%}
+          <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener" class="footer-social" style="color: {{ section.settings.link_color }};">Instagram</a>
+        {%- endif -%}
+        {%- if section.settings.tiktok_url != blank -%}
+          <a href="{{ section.settings.tiktok_url }}" target="_blank" rel="noopener" class="footer-social" style="color: {{ section.settings.link_color }};">TikTok</a>
+        {%- endif -%}
+      </div>
+
+      <div class="footer-col">
+        <h4 style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.4 }};">{{ section.settings.col1_heading | default: 'Shop' }}</h4>
+        <ul>
+          {%- if section.settings.col1_link1_label != blank -%}
+            <li><a href="{{ section.settings.col1_link1_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col1_link1_label }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.col1_link2_label != blank -%}
+            <li><a href="{{ section.settings.col1_link2_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col1_link2_label }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.col1_link3_label != blank -%}
+            <li><a href="{{ section.settings.col1_link3_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col1_link3_label }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.col1_link4_label != blank -%}
+            <li><a href="{{ section.settings.col1_link4_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col1_link4_label }}</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.4 }};">{{ section.settings.col2_heading | default: 'Company' }}</h4>
+        <ul>
+          {%- if section.settings.col2_link1_label != blank -%}
+            <li><a href="{{ section.settings.col2_link1_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col2_link1_label }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.col2_link2_label != blank -%}
+            <li><a href="{{ section.settings.col2_link2_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col2_link2_label }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.col2_link3_label != blank -%}
+            <li><a href="{{ section.settings.col2_link3_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col2_link3_label }}</a></li>
+          {%- endif -%}
+          {%- if section.settings.col2_link4_label != blank -%}
+            <li><a href="{{ section.settings.col2_link4_url | default: '#' }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">{{ section.settings.col2_link4_label }}</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.4 }};">Legal</h4>
+        <ul>
+          {%- if shop.privacy_policy.url != blank -%}
+            <li><a href="{{ shop.privacy_policy.url }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">Privacy Policy</a></li>
+          {%- endif -%}
+          {%- if shop.refund_policy.url != blank -%}
+            <li><a href="{{ shop.refund_policy.url }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">Refund Policy</a></li>
+          {%- endif -%}
+          {%- if shop.terms_of_service.url != blank -%}
+            <li><a href="{{ shop.terms_of_service.url }}" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.7 }};">Terms of Service</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+    </div>
+    {%- if section.settings.show_payment_icons -%}
+    <div class="footer-payments">
+      <span class="footer-payment-badge" title="Visa">VISA</span>
+      <span class="footer-payment-badge" title="Mastercard">MC</span>
+      <span class="footer-payment-badge" title="PayPal">PayPal</span>
+      <span class="footer-payment-badge" title="Apple Pay"> Pay</span>
+      <span class="footer-payment-badge" title="Google Pay">G Pay</span>
+      <span class="footer-payment-badge footer-payment-badge--klarna" title="Klarna">Klarna</span>
+    </div>
+    {%- endif -%}
+    <div class="footer-bottom" style="border-color: {{ section.settings.text_color | color_modify: 'alpha', 0.1 }}; color: {{ section.settings.text_color | color_modify: 'alpha', 0.3 }};">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ section.settings.brand_name | default: shop.name }}</span>
+      <span>{{ section.settings.footer_note | default: 'Made with water.' }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "link_color", "label": "Social link color", "default": "#ff4b00" },
+    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "PNG with transparent background recommended." },
+    { "type": "range", "id": "logo_height", "label": "Logo height (px)", "min": 16, "max": 72, "step": 2, "default": 28, "unit": "px" },
+    { "type": "range", "id": "logo_max_width", "label": "Logo max width (px)", "min": 80, "max": 360, "step": 10, "default": 160, "unit": "px" },
+    { "type": "text", "id": "brand_name", "label": "Brand name (used if no logo image)", "default": "TRICKLE" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Premium electrolytes. Two products. Zero BS." },
+    { "type": "text", "id": "footer_note", "label": "Footer note (bottom right)", "default": "Made with water." },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+    { "type": "url", "id": "tiktok_url", "label": "TikTok URL" },
+    { "type": "text", "id": "col1_heading", "label": "Column 1 heading", "default": "Shop" },
+    { "type": "text", "id": "col1_link1_label", "label": "Column 1 — Link 1 label", "default": "All Products" },
+    { "type": "url", "id": "col1_link1_url", "label": "Column 1 — Link 1 URL" },
+    { "type": "text", "id": "col1_link2_label", "label": "Column 1 — Link 2 label", "default": "Electrolyte Powder" },
+    { "type": "url", "id": "col1_link2_url", "label": "Column 1 — Link 2 URL" },
+    { "type": "text", "id": "col1_link3_label", "label": "Column 1 — Link 3 label", "default": "Trickle Bottle" },
+    { "type": "url", "id": "col1_link3_url", "label": "Column 1 — Link 3 URL" },
+    { "type": "text", "id": "col1_link4_label", "label": "Column 1 — Link 4 label (optional)" },
+    { "type": "url", "id": "col1_link4_url", "label": "Column 1 — Link 4 URL" },
+    { "type": "text", "id": "col2_heading", "label": "Column 2 heading", "default": "Company" },
+    { "type": "text", "id": "col2_link1_label", "label": "Column 2 — Link 1 label", "default": "About" },
+    { "type": "url", "id": "col2_link1_url", "label": "Column 2 — Link 1 URL" },
+    { "type": "text", "id": "col2_link2_label", "label": "Column 2 — Link 2 label", "default": "FAQ" },
+    { "type": "url", "id": "col2_link2_url", "label": "Column 2 — Link 2 URL" },
+    { "type": "text", "id": "col2_link3_label", "label": "Column 2 — Link 3 label (optional)" },
+    { "type": "url", "id": "col2_link3_url", "label": "Column 2 — Link 3 URL" },
+    { "type": "text", "id": "col2_link4_label", "label": "Column 2 — Link 4 label (optional)" },
+    { "type": "url", "id": "col2_link4_url", "label": "Column 2 — Link 4 URL" },
+    { "type": "header", "content": "Payment icons" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment method icons", "default": true }
+  ]
+}
+{% endschema %}

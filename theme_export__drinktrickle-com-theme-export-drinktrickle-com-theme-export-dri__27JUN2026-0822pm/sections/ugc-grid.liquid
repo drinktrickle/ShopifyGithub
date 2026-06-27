@@ -1,0 +1,81 @@
+<section class="ugc-section" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; padding: 80px 0;">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="ugc-header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ugc-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.instagram_handle != blank -%}
+        <a href="{{ section.settings.instagram_url | default: '#' }}" target="_blank" rel="noopener" class="ugc-handle" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.5 }};">@{{ section.settings.instagram_handle }}</a>
+      {%- endif -%}
+    </div>
+
+    <!-- Grid -->
+    <div class="ugc-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'image' -%}
+          <div class="ugc-cell" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.image.alt | escape }}" loading="lazy" class="ugc-img">
+            {%- else -%}
+              <div class="ugc-placeholder" style="background: #e8e8e6;"></div>
+            {%- endif -%}
+            {%- if block.settings.hover_quote != blank -%}
+              <div class="ugc-overlay">
+                <p class="ugc-quote">{{ block.settings.hover_quote }}</p>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <!-- Follow CTA -->
+    {%- if section.settings.instagram_handle != blank -%}
+      <div class="ugc-follow">
+        <a href="{{ section.settings.instagram_url | default: '#' }}" target="_blank" rel="noopener" class="btn btn-outline ugc-follow-btn" style="border-color: {{ section.settings.text_color }}; color: {{ section.settings.text_color }};">
+          Follow us @{{ section.settings.instagram_handle }}
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "UGC Grid",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real people. Real results." },
+    { "type": "text", "id": "instagram_handle", "label": "Instagram handle (without @)", "default": "drinktrickle" },
+    { "type": "url", "id": "instagram_url", "label": "Instagram URL" }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "UGC image",
+      "limit": 6,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "hover_quote", "label": "Hover quote (optional)", "default": "\"This changed my training.\"" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC Grid",
+      "blocks": [
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" },
+        { "type": "image" }
+      ]
+    }
+  ]
+}
+{% endschema %}

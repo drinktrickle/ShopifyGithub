@@ -1,0 +1,116 @@
+<section class="stats-section" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; padding: 60px 0;">
+  <div class="container">
+    <div class="stats-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'stat' -%}
+          <div class="stat-item" {{ block.shopify_attributes }}
+               data-stat-number="{{ block.settings.number }}"
+               data-stat-duration="{{ block.settings.duration }}">
+            <div class="stat-number-wrap">
+              <span class="stat-number" style="color: {{ section.settings.text_color }};">0</span>
+              {%- if block.settings.suffix != blank -%}
+                <span class="stat-suffix" style="color: {{ section.settings.text_color }};">{{ block.settings.suffix }}</span>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.label != blank -%}
+              <p class="stat-label" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ block.settings.label }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var triggered = false;
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function animateStat(el, target, duration) {
+    var numberEl = el.querySelector('.stat-number');
+    if (!numberEl) return;
+    var start = null;
+    var targetNum = parseInt(target.replace(/\D/g, ''), 10);
+    if (isNaN(targetNum)) { numberEl.textContent = target; return; }
+
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var elapsed = timestamp - start;
+      var progress = Math.min(elapsed / duration, 1);
+      var eased = easeOutCubic(progress);
+      var current = Math.round(eased * targetNum);
+      numberEl.textContent = current.toLocaleString();
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        numberEl.textContent = targetNum.toLocaleString();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function runCounters() {
+    if (triggered) return;
+    triggered = true;
+    var items = document.querySelectorAll('[data-stat-number]');
+    items.forEach(function(el) {
+      var num = el.getAttribute('data-stat-number');
+      var dur = parseInt(el.getAttribute('data-stat-duration')) || 1800;
+      animateStat(el, num, dur);
+    });
+  }
+
+  var section = document.querySelector('.stats-section');
+  if (!section) return;
+
+  if (window.IntersectionObserver) {
+    var observer = new IntersectionObserver(function(entries) {
+      if (entries[0].isIntersecting) {
+        runCounters();
+        observer.disconnect();
+      }
+    }, { threshold: 0.3 });
+    observer.observe(section);
+  } else {
+    runCounters();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Stats Counter",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ff4b00" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number (digits only)", "default": "12000" },
+        { "type": "text", "id": "suffix", "label": "Suffix (e.g. + or %)", "default": "+" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Athletes" },
+        { "type": "range", "id": "duration", "label": "Count duration (ms)", "min": 800, "max": 3000, "step": 200, "default": 1800, "unit": "ms" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats Counter",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "12000", "suffix": "+", "label": "Athletes" } },
+        { "type": "stat", "settings": { "number": "98", "suffix": "%", "label": "Would recommend" } },
+        { "type": "stat", "settings": { "number": "4", "suffix": "", "label": "Electrolytes" } },
+        { "type": "stat", "settings": { "number": "0", "suffix": "g", "label": "Added sugar" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

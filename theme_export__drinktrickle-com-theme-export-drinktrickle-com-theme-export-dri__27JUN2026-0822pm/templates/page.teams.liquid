@@ -1,0 +1,1041 @@
+{% layout none %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trickle — For Teams & Events</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0e0e0d;
+    --bone: #f4f1eb;
+    --coral: #e8512a;
+    --coral-dark: #bf3d1c;
+    --stone: #2a2826;
+    --mid: #5a5652;
+    --border: rgba(14,14,13,0.12);
+    --sans: 'DM Sans', sans-serif;
+    --display: 'Bebas Neue', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bone);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    color: var(--bone);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: rgba(244,241,235,0.6);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-cta {
+    background: var(--coral);
+    color: var(--bone) !important;
+    padding: 0.4rem 1.1rem;
+    border-radius: 4px;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.05em;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--coral-dark) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--bone);
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 5rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--coral);
+  }
+  .hero h1 {
+    font-family: var(--display);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 span { color: var(--coral); }
+  .hero-body {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: rgba(244,241,235,0.72);
+    margin-bottom: 2rem;
+    max-width: 420px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    background: var(--coral);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--coral-dark); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-block;
+    border: 1px solid rgba(244,241,235,0.3);
+    color: rgba(244,241,235,0.8);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.85rem 1.8rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--bone); color: var(--bone); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1.4rem 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    transition: background 0.2s;
+  }
+  .hero-stat + .hero-stat { margin-top: 10px; }
+  .hero-stat:hover { background: rgba(255,255,255,0.07); }
+  .stat-num {
+    font-family: var(--display);
+    font-size: 2.8rem;
+    color: var(--coral);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    min-width: 80px;
+  }
+  .stat-label {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(244,241,235,0.75);
+  }
+  .stat-label strong {
+    display: block;
+    font-weight: 600;
+    color: var(--bone);
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+  }
+
+  /* ── DARK FULL-WIDTH SECTION ── */
+  .dark-section {
+    background: var(--ink);
+    color: var(--bone);
+  }
+
+  /* ── WHO SECTION ── */
+  .who-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .section-eyebrow.light { color: rgba(244,241,235,0.4); }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 20px; height: 1px;
+    background: currentColor;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    line-height: 1.0;
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 3rem;
+  }
+  .section-subtitle.light { color: rgba(244,241,235,0.6); }
+
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .who-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.2rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .who-card:hover { border-color: var(--coral); transform: translateY(-3px); }
+  .who-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .who-card h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .who-card p {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.55;
+  }
+
+  /* ── PRICING SECTION ── */
+  .pricing-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 2.5rem;
+  }
+  .pricing-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .pricing-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .pricing-card.featured {
+    border-color: var(--coral);
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .featured-badge {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--coral);
+    color: var(--bone);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 1rem;
+    border-bottom-left-radius: 8px;
+  }
+  .pricing-tier {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 0.5rem;
+  }
+  .pricing-card.featured .pricing-tier { color: var(--coral); }
+  .pricing-headline {
+    font-family: var(--display);
+    font-size: 2.4rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.3rem;
+    line-height: 1;
+  }
+  .pricing-card.featured .pricing-headline { color: var(--bone); }
+  .pricing-sub {
+    font-size: 0.82rem;
+    color: var(--mid);
+    margin-bottom: 0.8rem;
+  }
+  .pricing-card.featured .pricing-sub { color: rgba(244,241,235,0.55); }
+  .pricing-saving {
+    display: inline-block;
+    background: rgba(232,81,42,0.12);
+    color: var(--coral);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+    margin-bottom: 1.4rem;
+  }
+  .pricing-card.featured .pricing-saving {
+    background: rgba(232,81,42,0.25);
+  }
+  .pricing-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 1.4rem 0;
+  }
+  .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.12); }
+  .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .pricing-features li {
+    font-size: 0.87rem;
+    color: var(--mid);
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    line-height: 1.4;
+  }
+  .pricing-card.featured .pricing-features li { color: rgba(244,241,235,0.7); }
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--coral);
+    font-weight: 700;
+    font-size: 0.8rem;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+  .pricing-note {
+    font-size: 0.78rem;
+    color: var(--mid);
+    margin-top: 1.5rem;
+    line-height: 1.5;
+  }
+  .pricing-card.featured .pricing-note { color: rgba(244,241,235,0.4); }
+
+  /* ── CALCULATOR ── */
+  .calc-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .calc-box {
+    background: var(--stone);
+    border-radius: 16px;
+    padding: 2.5rem;
+    color: var(--bone);
+  }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+  .calc-controls { display: flex; flex-direction: column; gap: 1.4rem; }
+  .calc-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(244,241,235,0.5);
+    margin-bottom: 0.5rem;
+  }
+  .calc-input {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 0.7rem 1rem;
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .calc-input:focus { border-color: var(--coral); }
+  .calc-input option { background: var(--stone); color: var(--bone); }
+  .calc-result {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .calc-result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .calc-result-row:last-of-type { border-bottom: none; }
+  .calc-result-label { font-size: 0.85rem; color: rgba(244,241,235,0.55); }
+  .calc-result-value { font-size: 0.95rem; font-weight: 600; color: var(--bone); }
+  .calc-result-value.big {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    color: var(--coral);
+    letter-spacing: 0.02em;
+  }
+  .calc-cta {
+    margin-top: 1.4rem;
+    width: 100%;
+    text-align: center;
+    display: block;
+    background: var(--coral);
+    color: var(--bone);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.9rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .calc-cta:hover { background: var(--coral-dark); }
+
+  /* ── WHAT'S INCLUDED ── */
+  .includes-section {
+    padding: 5rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 2.5rem;
+  }
+  .include-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+  .include-card:hover { border-color: var(--coral); }
+  .include-num {
+    font-family: var(--display);
+    font-size: 2rem;
+    color: var(--coral);
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+  .include-text h4 { font-size: 0.92rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .include-text p { font-size: 0.82rem; color: var(--mid); line-height: 1.5; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial-section {
+    padding: 5rem 2rem;
+  }
+  .testimonial-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 2.5rem;
+  }
+  .testi-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.6rem;
+  }
+  .testi-stars { color: var(--coral); font-size: 0.85rem; margin-bottom: 0.8rem; letter-spacing: 1px; }
+  .testi-quote { font-size: 0.9rem; line-height: 1.65; color: rgba(244,241,235,0.8); font-style: italic; margin-bottom: 1rem; }
+  .testi-author { font-size: 0.78rem; font-weight: 600; color: rgba(244,241,235,0.5); text-transform: uppercase; letter-spacing: 0.06em; }
+  .testi-role { font-size: 0.75rem; color: rgba(244,241,235,0.35); margin-top: 2px; }
+
+  /* ── CONTACT FORM ── */
+  .form-section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .form-left h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.05;
+  }
+  .form-left p {
+    font-size: 0.92rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .form-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--mid);
+    margin-bottom: 0.6rem;
+  }
+  .form-detail::before {
+    content: '→';
+    color: var(--coral);
+    font-weight: 700;
+  }
+  .enquiry-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--coral); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    background: var(--coral);
+    color: var(--bone);
+    border: none;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--coral-dark); transform: translateY(-1px); }
+  .form-privacy {
+    font-size: 0.75rem;
+    color: rgba(14,14,13,0.35);
+    text-align: center;
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(244,241,235,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--coral); text-decoration: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.2rem; gap: 2.5rem; min-height: auto; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .who-section, .pricing-section, .calc-section, .includes-section, .form-section { padding: 3.5rem 1.2rem; }
+    .testimonial-section { padding: 3.5rem 1.2rem; }
+  }
+</style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1456221926305780');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1456221926305780&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- NAV -->
+<div class="dark-section">
+<nav>
+  <a href="https://drinktrickle.com" class="nav-logo">TRICKLE</a>
+  <div class="nav-links">
+    <a href="#who">Who it's for</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#calculator">Calculator</a>
+    <a href="#enquire" class="nav-cta">Get a quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Teams & events</div>
+      <h1>HYDRATE<br>YOUR<br><span>WHOLE</span><br>CREW.</h1>
+      <p class="hero-body">Zero-sugar electrolytes for running clubs, race day, trail groups, and coaches who want their athletes performing at their best. Minimum 5 cartons. Up to 40% off retail.</p>
+      <div class="hero-actions">
+        <a href="#enquire" class="btn-primary">Get a bulk quote</a>
+        <a href="#calculator" class="btn-ghost">Calculate savings</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">
+          <strong>Cartons to qualify</strong>
+          150+ sachets, delivered to your door
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">20%</div>
+        <div class="stat-label">
+          <strong>Off on 5–9 cartons</strong>
+          £28.99 → £23.19 per carton
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">
+          <strong>Off on 10+ cartons</strong>
+          £28.99 → £17.39 per carton
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">0g</div>
+        <div class="stat-label">
+          <strong>Sugar. Every sachet.</strong>
+          Clean label. Vegan. UK made.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- WHO IT'S FOR -->
+<section id="who">
+  <div class="who-section">
+    <div class="section-eyebrow">Who orders in bulk</div>
+    <h2 class="section-title">BUILT FOR<br>REAL OUTDOOR PEOPLE</h2>
+    <p class="section-subtitle">From parkrun to 100-milers, from gym floors to mountain summits — anyone who runs a group knows hydration matters. Here's who we already supply.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <span class="who-icon">🏃</span>
+        <h3>Running clubs & parkrun</h3>
+        <p>Race day hydration stations, weekly club sessions, or gift packs for PB-setters. Keeps your members going longer.</p>
+      </div>
+      <div class="who-card">
+        <span class="who-icon">⛰️</span>
+        <h3>Ultra & trail race organisers</h3>
+        <p>Aid station supplies for events from 10K to 100 miles. Zero-sugar formula — no crashes on the course.</p>
+      </div>
+      <div class="who-card">
+        <span class="who-icon">🧭</span>
+        <h3>Hiking & outdoor groups</h3>
+        <p>Long days on the hill need more than water. Single-serve sachets fit in every pack, no mixing mess.</p>
+      </div>
+      <div class="who-card">
+        <span class="who-icon">💪</span>
+        <h3>Personal trainers & coaches</h3>
+        <p>Recommend something you actually believe in. Branded packs available for client gifting and resale.</p>
+      </div>
+      <div class="who-card">
+        <span class="who-icon">🏢</span>
+        <h3>Corporate wellness</h3>
+        <p>Desk-to-trail wellbeing programmes, team away days, or office stocking. A hydration perk that people actually use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-section">
+    <div class="section-eyebrow">Bulk pricing</div>
+    <h2 class="section-title">STRAIGHTFORWARD<br>SAVINGS</h2>
+    <p class="section-subtitle">Two tiers. The more you order, the more every sachet saves. No hidden fees, no complicated contracts.</p>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Starter bulk — 5–9 cartons</div>
+        <div class="pricing-headline">£23.19</div>
+        <div class="pricing-sub">per carton (30 sachets)</div>
+        <div class="pricing-saving">Save 20% — was £28.99</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>150–270 sachets per order</li>
+          <li>Free UK shipping on all orders</li>
+          <li>Branded event inserts included</li>
+          <li>Nutrition info cards for participants</li>
+          <li>Dedicated order support</li>
+          <li>Reorder anytime at same rate</li>
+        </ul>
+        <p class="pricing-note">Minimum 5 cartons (150 sachets). Perfect for club sessions, small events, or client packs.</p>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="featured-badge">Best value</div>
+        <div class="pricing-tier">Event supply — 10+ cartons</div>
+        <div class="pricing-headline">£17.39</div>
+        <div class="pricing-sub">per carton (30 sachets) — that's 58p per sachet</div>
+        <div class="pricing-saving">Save 40% — was £28.99</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>300+ sachets per order</li>
+          <li>Free UK shipping — priority dispatch</li>
+          <li>Branded event inserts included</li>
+          <li>Social media shoutout on @drinktrickle</li>
+          <li>Race/event listing on our website</li>
+          <li>Dedicated account contact</li>
+          <li>Branded display options available</li>
+        </ul>
+        <p class="pricing-note">For race directors, large clubs, and coaches. Volume pricing available on 25+ cartons — contact us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="calc-section">
+    <div class="calc-box">
+      <div class="section-eyebrow light">Bulk savings calculator</div>
+      <h2 style="font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: 0.03em; margin-bottom: 0.5rem; color: var(--bone);">SEE WHAT YOU SAVE</h2>
+      <p style="font-size: 0.9rem; color: rgba(244,241,235,0.55); margin-bottom: 2rem;">Adjust the sliders to find your order size and see your exact savings.</p>
+
+      <div class="calc-grid">
+        <div class="calc-controls">
+          <div>
+            <div class="calc-label">Number of cartons</div>
+            <input class="calc-input" type="number" id="carton-count" min="5" max="100" value="10" oninput="updateCalc()">
+          </div>
+          <div>
+            <div class="calc-label">Who are you ordering for?</div>
+            <select class="calc-input" id="order-type" onchange="updateCalc()">
+              <option value="club">Running club / group</option>
+              <option value="event">Race / event</option>
+              <option value="coach">PT / coach</option>
+              <option value="corporate">Corporate wellness</option>
+            </select>
+          </div>
+          <div style="background: rgba(255,255,255,0.05); border-radius: 8px; padding: 1rem; border: 1px solid rgba(255,255,255,0.08);">
+            <div style="font-size: 0.75rem; color: rgba(244,241,235,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem;">Your tier</div>
+            <div id="tier-label" style="font-size: 1rem; font-weight: 600; color: var(--coral);">40% off — Event supply</div>
+            <div id="tier-note" style="font-size: 0.78rem; color: rgba(244,241,235,0.4); margin-top: 4px;">10+ cartons</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="calc-result">
+            <div class="calc-result-row">
+              <span class="calc-result-label">Cartons</span>
+              <span class="calc-result-value" id="r-cartons">10</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">Total sachets</span>
+              <span class="calc-result-value" id="r-sachets">300</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">Retail price</span>
+              <span class="calc-result-value" id="r-retail">£289.90</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">Discount</span>
+              <span class="calc-result-value" style="color: var(--coral);" id="r-discount">40% off</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">Your total</span>
+              <span class="calc-result-value big" id="r-total">£173.90</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">You save</span>
+              <span class="calc-result-value" style="color: #4ade80;" id="r-saving">£116.00</span>
+            </div>
+            <div class="calc-result-row">
+              <span class="calc-result-label">Per sachet</span>
+              <span class="calc-result-value" id="r-persachet">58p</span>
+            </div>
+          </div>
+          <a href="#enquire" class="calc-cta">Order at this price →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section id="includes">
+  <div class="includes-section">
+    <div class="section-eyebrow">What you get</div>
+    <h2 class="section-title">MORE THAN<br>JUST SACHETS</h2>
+    <p class="section-subtitle">Every bulk order comes with the extras that make you look good in front of your group.</p>
+    <div class="includes-grid">
+      <div class="include-card">
+        <div class="include-num">01</div>
+        <div class="include-text">
+          <h4>The sachets (obviously)</h4>
+          <p>Orange flavour. Zero sugar. Zero artificial sweeteners or colours. UK-made. 30 per carton. Tear and pour.</p>
+        </div>
+      </div>
+      <div class="include-card">
+        <div class="include-num">02</div>
+        <div class="include-text">
+          <h4>Event inserts & info cards</h4>
+          <p>Printed nutrition info cards and event-ready branded inserts to include in race packs or goodie bags.</p>
+        </div>
+      </div>
+      <div class="include-card">
+        <div class="include-num">03</div>
+        <div class="include-text">
+          <h4>Social media feature</h4>
+          <p>10+ carton orders get a shoutout on @drinktrickle — great for race organisers promoting their event.</p>
+        </div>
+      </div>
+      <div class="include-card">
+        <div class="include-num">04</div>
+        <div class="include-text">
+          <h4>Free UK shipping</h4>
+          <p>All bulk orders ship free, with priority dispatch for events. Just tell us your event date when you order.</p>
+        </div>
+      </div>
+      <div class="include-card">
+        <div class="include-num">05</div>
+        <div class="include-text">
+          <h4>Dedicated support</h4>
+          <p>A real person to help you plan quantities, timing, and logistics. Not a chatbot. Response within 24 hours.</p>
+        </div>
+      </div>
+      <div class="include-card">
+        <div class="include-num">06</div>
+        <div class="include-text">
+          <h4>Resale & PT pricing</h4>
+          <p>Coaches and PTs can resell to clients. Ask us about resale margin and branded display options.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="dark-section">
+  <section>
+    <div class="testimonial-section">
+      <div class="testimonial-inner">
+        <div class="section-eyebrow light">From the community</div>
+        <h2 class="section-title" style="color: var(--bone);">WHAT THEY<br>SAID AFTER</h2>
+        <div class="testimonial-grid">
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"We stocked Trickle at our aid stations for the first time this year. No crashes, no complaints, and half the runners asked where they could buy more at the finish line."</p>
+            <div class="testi-author">Jamie R.</div>
+            <div class="testi-role">Race director, Peak District Ultra 50K</div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"Our parkrun group started bringing Trickle for long run Sundays. The zero-sugar formula is a big deal when half the group is trying to watch what they eat."</p>
+            <div class="testi-author">Sarah M.</div>
+            <div class="testi-role">Run leader, Manchester Pacing Club</div>
+          </div>
+          <div class="testi-card">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"I include a Trickle sachet in every new client welcome pack. It fits my whole foods approach and they always ask about it on their first session."</p>
+            <div class="testi-author">Dan K.</div>
+            <div class="testi-role">Personal trainer, Bristol</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ENQUIRY FORM -->
+<section id="enquire">
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="form-left">
+        <h2>GET YOUR<br>BULK QUOTE</h2>
+        <p>Fill in the form and we'll get back to you within 24 hours with a confirmed price and delivery timeline. No commitment needed at this stage.</p>
+        <div class="form-detail">Minimum 5 cartons (150 sachets)</div>
+        <div class="form-detail">Free UK shipping on all bulk orders</div>
+        <div class="form-detail">5–9 cartons: 20% off retail</div>
+        <div class="form-detail">10+ cartons: 40% off retail</div>
+        <div class="form-detail">Volume quotes for 25+ cartons</div>
+        <div class="form-detail">Response within 24 hours, guaranteed</div>
+      </div>
+
+      <form class="enquiry-form" action="/contact#contact_form" method="post" accept-charset="UTF-8">
+        <input type="hidden" name="form_type" value="contact">
+        <input type="hidden" name="utf8" value="✓">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" name="contact[first_name]" placeholder="Charlie" required>
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" name="contact[last_name]" placeholder="Founder" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email address</label>
+          <input type="email" name="contact[email]" placeholder="you@yourclub.com" required>
+        </div>
+        <div class="form-group">
+          <label>Organisation / club / event name</label>
+          <input type="text" name="contact[organisation]" placeholder="e.g. Peak District Ultra, Manchester Running Club" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Order type</label>
+            <select name="contact[order_type]" required>
+              <option value="" disabled selected>Select...</option>
+              <option>Running club / parkrun</option>
+              <option>Race / event supply</option>
+              <option>PT / coaching clients</option>
+              <option>Hiking / outdoor group</option>
+              <option>Corporate wellness</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Estimated cartons needed</label>
+            <select name="contact[cartons]" required>
+              <option value="" disabled selected>Select...</option>
+              <option>5–9 cartons (150–270 sachets)</option>
+              <option>10–24 cartons (300–720 sachets)</option>
+              <option>25–49 cartons</option>
+              <option>50+ cartons</option>
+              <option>Not sure — advise me</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Event date or delivery needed by (optional)</label>
+          <input type="text" name="contact[event_date]" placeholder="e.g. 14 September 2026">
+        </div>
+        <div class="form-group">
+          <label>Anything else we should know?</label>
+          <textarea name="contact[body]" placeholder="Tell us about your event, how you plan to use the sachets, or any questions you have..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send my enquiry →</button>
+        <p class="form-privacy">We'll never share your details. Response guaranteed within 24 hours.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><a href="https://drinktrickle.com">TRICKLE</a> — Premium electrolytes. Zero BS. &nbsp;|&nbsp; Made in the UK &nbsp;|&nbsp; <a href="mailto:hello@drinktrickle.com">hello@drinktrickle.com</a></p>
+</footer>
+
+<script>
+function updateCalc() {
+  const qty = parseInt(document.getElementById('carton-count').value) || 5;
+  const safeQty = Math.max(5, qty);
+  const retail = 28.99;
+  let disc, label, note;
+
+  if (safeQty >= 10) {
+    disc = 0.40; label = '40% off — Event supply'; note = '10+ cartons';
+  } else {
+    disc = 0.20; label = '20% off — Starter bulk'; note = '5–9 cartons';
+  }
+
+  const price = retail * (1 - disc);
+  const total = price * safeQty;
+  const saving = (retail * safeQty) - total;
+  const perSachet = price / 30;
+
+  document.getElementById('r-cartons').textContent = safeQty;
+  document.getElementById('r-sachets').textContent = (safeQty * 30).toLocaleString();
+  document.getElementById('r-retail').textContent = '£' + (retail * safeQty).toFixed(2);
+  document.getElementById('r-discount').textContent = (disc * 100).toFixed(0) + '% off';
+  document.getElementById('r-total').textContent = '£' + total.toFixed(2);
+  document.getElementById('r-saving').textContent = '£' + saving.toFixed(2);
+  document.getElementById('r-persachet').textContent = (perSachet * 100).toFixed(0) + 'p';
+  document.getElementById('tier-label').textContent = label;
+  document.getElementById('tier-note').textContent = note;
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = '✓ Enquiry sent — we\'ll be in touch within 24 hours';
+  btn.style.background = '#2a7a4e';
+  btn.disabled = true;
+}
+
+updateCalc();
+</script>
+
+</body>
+</html>

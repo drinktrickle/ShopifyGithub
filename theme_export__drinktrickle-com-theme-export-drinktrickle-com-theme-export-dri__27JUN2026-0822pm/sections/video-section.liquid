@@ -1,0 +1,97 @@
+{%- assign is_bg = false -%}
+{%- if section.settings.mode == 'background' -%}
+  {%- assign is_bg = true -%}
+{%- endif -%}
+
+{%- if is_bg -%}
+<!-- Background video mode -->
+<section class="video-bg-section" style="background: {{ section.settings.bg_color }}; position: relative; overflow: hidden; min-height: 560px;">
+  {%- if section.settings.video_url != blank -%}
+    <video
+      class="video-bg-player"
+      src="{{ section.settings.video_url }}"
+      autoplay muted loop playsinline
+      {%- if section.settings.poster_image != blank -%}poster="{{ section.settings.poster_image | image_url: width: 1600 }}"{%- endif -%}
+    ></video>
+  {%- elsif section.settings.poster_image != blank -%}
+    <img src="{{ section.settings.poster_image | image_url: width: 1600 }}" alt="" class="video-bg-poster">
+  {%- endif -%}
+
+  <div class="video-bg-overlay" style="background: rgba(0,0,0,{{ section.settings.overlay_opacity | divided_by: 100.0 }});"></div>
+
+  {%- if section.settings.show_text -%}
+    <div class="video-bg-content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-eyebrow" style="color: #ff4b00;">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="video-bg-heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtext != blank -%}
+        <p class="video-bg-subtext">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{%- else -%}
+<!-- Embed video mode -->
+<section class="video-embed-section" style="background: {{ section.settings.bg_color }}; padding: 80px 0;">
+  <div class="container">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="video-embed-header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow" style="color: #ff4b00;">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="video-embed-heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="video-embed-wrap">
+      {%- if section.settings.video_url != blank -%}
+        <iframe
+          src="{{ section.settings.video_url }}"
+          class="video-embed-iframe"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy"
+          title="{{ section.settings.heading | escape }}"
+        ></iframe>
+      {%- elsif section.settings.poster_image != blank -%}
+        <img src="{{ section.settings.poster_image | image_url: width: 1200 }}" alt="{{ section.settings.heading | escape }}" class="video-embed-poster">
+      {%- else -%}
+        <div class="video-embed-placeholder">
+          <span>Add your video URL in the customiser</span>
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.subtext != blank -%}
+      <p class="video-embed-sub">{{ section.settings.subtext }}</p>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Video Section",
+  "settings": [
+    {
+      "type": "select", "id": "mode", "label": "Video mode",
+      "options": [{ "value": "embed", "label": "Embed (YouTube / Vimeo)" }, { "value": "background", "label": "Background (MP4 autoplay)" }],
+      "default": "embed"
+    },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay opacity (background mode)", "min": 0, "max": 80, "step": 5, "default": 50, "unit": "%" },
+    { "type": "text", "id": "video_url", "label": "Video URL", "info": "Embed mode: paste YouTube/Vimeo embed URL (e.g. https://www.youtube.com/embed/xxxxx). Background mode: paste direct .mp4 URL." },
+    { "type": "image_picker", "id": "poster_image", "label": "Poster / fallback image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label (optional)" },
+    { "type": "text", "id": "heading", "label": "Heading (optional)" },
+    { "type": "textarea", "id": "subtext", "label": "Subtext (optional)" },
+    { "type": "checkbox", "id": "show_text", "label": "Show text overlay (background mode)", "default": true }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Video Section" }]
+}
+{% endschema %}

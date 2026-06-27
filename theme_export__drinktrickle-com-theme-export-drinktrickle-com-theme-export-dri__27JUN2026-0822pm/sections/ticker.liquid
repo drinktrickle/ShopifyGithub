@@ -1,0 +1,47 @@
+<div class="ticker" style="background: {{ section.settings.bg_color }};">
+  <div class="ticker-inner">
+    {%- assign items = '' -%}
+    {%- for i in (1..8) -%}
+      {%- assign key = 'item' | append: i -%}
+      {%- assign val = section.settings[key] -%}
+      {%- if val != blank -%}
+        {%- assign items = items | append: val | append: '||' -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign items_arr = items | split: '||' -%}
+
+    <div class="ticker-group">
+      {%- for item in items_arr -%}
+        {%- if item != blank -%}
+          <span class="ticker-item" style="color: {{ section.settings.text_color }};">{{ item }}</span><span class="ticker-sep" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.3 }};">/</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      {%- for item in items_arr -%}
+        {%- if item != blank -%}
+          <span class="ticker-item" style="color: {{ section.settings.text_color }};">{{ item }}</span><span class="ticker-sep" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.3 }};">/</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Ticker Bar",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ff4b00" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+    { "type": "text", "id": "item1", "label": "Item 1", "default": "ZERO SUGAR" },
+    { "type": "text", "id": "item2", "label": "Item 2", "default": "CLEAN INGREDIENTS" },
+    { "type": "text", "id": "item3", "label": "Item 3", "default": "FAST HYDRATION" },
+    { "type": "text", "id": "item4", "label": "Item 4", "default": "ONLY 4 ELECTROLYTES" },
+    { "type": "text", "id": "item5", "label": "Item 5", "default": "NO FILLERS" },
+    { "type": "text", "id": "item6", "label": "Item 6", "default": "TRICKLE" },
+    { "type": "text", "id": "item7", "label": "Item 7 (optional)" },
+    { "type": "text", "id": "item8", "label": "Item 8 (optional)" }
+  ],
+  "presets": [{ "name": "Ticker Bar" }]
+}
+{% endschema %}

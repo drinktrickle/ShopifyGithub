@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {{ content_for_header }}
+  <title>{{ page_title }} - {{ shop.name }}</title>
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32 }}">
+  {%- endif -%}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root {
+      --brand:       {{ settings.brand_color }};
+      --brand-dark:  {{ settings.brand_color | color_darken: 12 }};
+      --brand-light: {{ settings.brand_color | color_mix: '#ffffff', 88 }};
+      --navy:        {{ settings.dark_color }};
+      --navy-mid:    {{ settings.dark_color | color_lighten: 8 }};
+      --white:       {{ settings.body_bg }};
+      --off-white:   {{ settings.body_bg | color_darken: 2 }};
+      --mid:         {{ settings.brand_color | color_mix: '#ffffff', 75 }};
+      --text-muted:  {{ settings.body_text | color_mix: '#ffffff', 55 }};
+    }
+    body { color: {{ settings.body_text }}; }
+  </style>
+  <script>
+    window.freeShippingThreshold = {{ settings.free_shipping_threshold | default: 3500 }};
+    window.freeShippingEnabled = {{ settings.show_free_shipping_bar | default: true }};
+  </script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1456221926305780');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1456221926305780&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  {%- section 'announcement-bar' -%}
+  {%- section 'header' -%}
+
+  <div id="cart-overlay" class="cart-overlay"></div>
+  <div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-drawer-hd">
+      <span class="cart-drawer-title">Your Cart</span>
+      <button class="cart-close-btn" data-cart-close aria-label="Close cart">&times;</button>
+    </div>
+
+    <!-- Free shipping progress bar -->
+    <div class="cfs-wrap" id="cfs-wrap">
+      <div class="cfs-text" id="cfs-text"></div>
+      <div class="cfs-track"><div class="cfs-fill" id="cfs-fill"></div></div>
+    </div>
+
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-drawer-ft">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cart-subtotal">£0.00</span>
+      </div>
+      <a href="/checkout" class="cart-checkout-link">Checkout</a>
+      <a href="/cart" class="cart-full-link">View full cart</a>
+    </div>
+  </div>
+
+  <!-- Exit intent popup -->
+  <div class="exit-popup-overlay" id="exit-popup-overlay"></div>
+  <div class="exit-popup" id="exit-popup" role="dialog" aria-modal="true" aria-label="Special offer">
+    <button class="exit-popup-close" id="exit-popup-close" aria-label="Close">&times;</button>
+    <div class="exit-popup-inner">
+      <p class="exit-popup-eyebrow">WAIT — DON'T GO!</p>
+      <h2 class="exit-popup-heading">Here's 10% off<br>your first order</h2>
+      <p class="exit-popup-sub">Enter your email and we'll send your discount code instantly.</p>
+      <form class="exit-popup-form" id="exit-popup-form">
+        <input type="email" class="exit-popup-input" placeholder="your@email.com" required autocomplete="email">
+        <button type="submit" class="exit-popup-btn">GET MY 10% OFF</button>
+      </form>
+      <p class="exit-popup-disclaimer">No spam, ever. Unsubscribe anytime.</p>
+    </div>
+  </div>
+
+  <!-- Social proof toast -->
+  <div class="sp-toast" id="sp-toast" aria-live="polite" role="status"></div>
+
+  <!-- Image zoom lightbox -->
+  <div class="zoom-overlay" id="zoom-overlay" role="dialog" aria-modal="true" aria-label="Product image zoom">
+    <button class="zoom-close" id="zoom-close" aria-label="Close zoom">&times;</button>
+    <img class="zoom-img" id="zoom-img" src="" alt="">
+  </div>
+
+  {{ content_for_layout }}
+
+  {%- section 'footer' -%}
+
+  {{ 'theme.js' | asset_url | script_tag }}
+
+  <!-- Cart upsell data (read by theme.js) -->
+  <div id="cart-upsell-data" style="display:none;"
+    data-title="{{ settings.cart_upsell_title | escape }}"
+    data-price="{{ settings.cart_upsell_price | escape }}"
+    data-variant-id="{{ settings.cart_upsell_variant_id | escape }}"
+    {%- if settings.cart_upsell_image != blank -%}
+    data-image="{{ settings.cart_upsell_image | image_url: width: 120 }}"
+    {%- endif -%}
+  ></div>
+
+  <!-- GDPR Cookie consent banner -->
+  <div id="trickle-cookie-banner" style="display:none;" role="dialog" aria-label="Cookie consent">
+    <div class="cookie-banner-inner">
+      <p class="cookie-banner-text">We use cookies to improve your experience and analyse site traffic. By clicking Accept, you consent to our use of cookies.</p>
+      <div class="cookie-banner-actions">
+        <button class="cookie-btn cookie-btn-accept" id="cookie-accept">Accept</button>
+        <button class="cookie-btn cookie-btn-decline" id="cookie-decline">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var CONSENT_KEY = 'trickle_cookie_consent';
+    var banner = document.getElementById('trickle-cookie-banner');
+    if (!banner) return;
+
+    var consent = localStorage.getItem(CONSENT_KEY);
+    if (consent) return; // already responded
+
+    // Slide up after short delay
+    setTimeout(function() {
+      banner.style.display = '';
+      requestAnimationFrame(function() {
+        banner.classList.add('cookie-banner--visible');
+      });
+    }, 1200);
+
+    function hideBanner() {
+      banner.classList.remove('cookie-banner--visible');
+      banner.classList.add('cookie-banner--hiding');
+      setTimeout(function() { banner.style.display = 'none'; }, 400);
+    }
+
+    var acceptBtn = document.getElementById('cookie-accept');
+    var declineBtn = document.getElementById('cookie-decline');
+
+    if (acceptBtn) {
+      acceptBtn.addEventListener('click', function() {
+        localStorage.setItem(CONSENT_KEY, 'accepted');
+        hideBanner();
+      });
+    }
+    if (declineBtn) {
+      declineBtn.addEventListener('click', function() {
+        localStorage.setItem(CONSENT_KEY, 'declined');
+        hideBanner();
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

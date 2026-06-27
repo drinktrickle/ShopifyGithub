@@ -1,0 +1,93 @@
+<div class="product-feature" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  {%- if section.settings.image_position == 'right' -%}
+    <div class="pf-content" style="order: 1;">
+      <h2 class="pf-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.heading | default: "Why Trickle Electrolytes are different" }}</h2>
+      <div class="pf-cols">
+        {%- if section.settings.col1_label != blank -%}
+          <div>
+            <p class="pf-col-label" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">{{ section.settings.col1_label }}</p>
+            <p class="pf-col-text" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.col1_text }}</p>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.col2_label != blank -%}
+          <div>
+            <p class="pf-col-label" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">{{ section.settings.col2_label }}</p>
+            <p class="pf-col-text" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.col2_text }}</p>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.col3_label != blank -%}
+          <div>
+            <p class="pf-col-label" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">{{ section.settings.col3_label }}</p>
+            <p class="pf-col-text" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.col3_text }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="pf-image" style="background: {{ section.settings.image_bg_color }}; order: 2;">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | escape }}" loading="lazy">
+      {%- else -%}
+        <div style="text-align:center;color:var(--brand-dark);padding:40px;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 2c0 0-7 5-7 10a7 7 0 0014 0C19 7 12 2 12 2z"/></svg>
+          <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-top:10px;">Upload an image</p>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- else -%}
+    <div class="pf-image" style="background: {{ section.settings.image_bg_color }}; order: 1;">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | escape }}" loading="lazy">
+      {%- else -%}
+        <div style="text-align:center;color:var(--brand-dark);padding:40px;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 2c0 0-7 5-7 10a7 7 0 0014 0C19 7 12 2 12 2z"/></svg>
+          <p style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-top:10px;">Upload an image</p>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="pf-content" style="order: 2;">
+      <h2 class="pf-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.heading | default: "Why Trickle Electrolytes are different" }}</h2>
+      <div class="pf-cols">
+        {%- if section.settings.col1_label != blank -%}
+          <div>
+            <p class="pf-col-label" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">{{ section.settings.col1_label }}</p>
+            <p class="pf-col-text" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.col1_text }}</p>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.col2_label != blank -%}
+          <div>
+            <p class="pf-col-label" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">{{ section.settings.col2_label }}</p>
+            <p class="pf-col-text" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.col2_text }}</p>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.col3_label != blank -%}
+          <div>
+            <p class="pf-col-label" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">{{ section.settings.col3_label }}</p>
+            <p class="pf-col-text" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.col3_text }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Product Feature",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+    { "type": "color", "id": "accent_color", "label": "Accent / underline color", "default": "#ff4b00" },
+    { "type": "color", "id": "image_bg_color", "label": "Image panel background", "default": "#c6dfe5" },
+    { "type": "select", "id": "image_position", "label": "Image position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why Trickle Electrolytes are different" },
+    { "type": "text", "id": "col1_label", "label": "Column 1 label", "default": "Absorption" },
+    { "type": "textarea", "id": "col1_text", "label": "Column 1 text", "default": "Your cells need electrolytes in the right ratios. We obsessed over the science so you don't have to." },
+    { "type": "text", "id": "col2_label", "label": "Column 2 label", "default": "No Sugar" },
+    { "type": "textarea", "id": "col2_text", "label": "Column 2 text", "default": "Most electrolyte brands hide behind sweeteners. We don't. Just the stuff your body actually needs." },
+    { "type": "text", "id": "col3_label", "label": "Column 3 label", "default": "Transparent" },
+    { "type": "textarea", "id": "col3_text", "label": "Column 3 text", "default": "Every milligram on the label. Sodium, potassium, magnesium, calcium. Nothing hidden. Nothing else." }
+  ],
+  "presets": [{ "name": "Product Feature" }]
+}
+{% endschema %}

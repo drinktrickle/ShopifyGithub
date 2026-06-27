@@ -1,0 +1,78 @@
+{%- assign img_order = 1 -%}
+{%- assign txt_order = 2 -%}
+{%- if section.settings.image_side == 'right' -%}
+  {%- assign img_order = 2 -%}
+  {%- assign txt_order = 1 -%}
+{%- endif -%}
+
+<section class="founders-section" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="founders-inner">
+
+    <!-- Image panel -->
+    <div class="founders-image" style="order: {{ img_order }};">
+      {%- if section.settings.image != blank -%}
+        <img src="{{ section.settings.image | image_url: width: 1200 }}" alt="{{ section.settings.image.alt | escape }}" loading="lazy" class="founders-photo">
+      {%- else -%}
+        <div class="founders-photo-placeholder" style="background: #2a2a28;">
+          <span style="color: rgba(255,255,255,0.2); font-size: 2rem;">Photo</span>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Content panel -->
+    <div class="founders-content" style="order: {{ txt_order }}; background: {{ section.settings.bg_color }};">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-eyebrow" style="color: {{ section.settings.accent_color }};">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="founders-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.story != blank -%}
+        <div class="founders-story rte" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.72 }};">{{ section.settings.story }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.pull_quote != blank -%}
+        <blockquote class="founders-quote" style="color: {{ section.settings.text_color }}; border-color: {{ section.settings.accent_color }};">
+          {{ section.settings.pull_quote }}
+        </blockquote>
+      {%- endif -%}
+
+      {%- if section.settings.signature != blank -%}
+        <p class="founders-signature" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.8 }};">{{ section.settings.signature }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url | default: '/collections/all' }}" class="btn founders-cta" style="background: {{ section.settings.cta_bg }}; color: {{ section.settings.cta_text_color }};">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Founder's Story",
+  "settings": [
+    { "type": "select", "id": "image_side", "label": "Image side", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }], "default": "left" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#ff4b00" },
+    { "type": "image_picker", "id": "image", "label": "Portrait photo" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "THE FOUNDER" },
+    { "type": "text", "id": "heading", "label": "Founder name / heading", "default": "Charlie Sherwood" },
+    { "type": "richtext", "id": "story", "label": "Story paragraphs", "default": "<p>I built Trickle because I couldn't find a hydration product I actually believed in. Everything on the shelf was packed with sugar, artificial colours, and ingredients I couldn't pronounce.</p><p>So I went back to the science, worked with sports nutritionists, and created something I'd be proud to drink every single day. Two products. No shortcuts. No BS.</p>" },
+    { "type": "textarea", "id": "pull_quote", "label": "Pull quote (optional)", "default": "\"I wanted to make the drink I wished existed.\"" },
+    { "type": "text", "id": "signature", "label": "Signature text (optional)", "default": "Charlie, Founder" },
+    { "type": "text", "id": "cta_label", "label": "CTA button text (optional)", "default": "Shop the Range" },
+    { "type": "url", "id": "cta_url", "label": "CTA button URL" },
+    { "type": "color", "id": "cta_bg", "label": "CTA button color", "default": "#ff4b00" },
+    { "type": "color", "id": "cta_text_color", "label": "CTA text color", "default": "#ffffff" }
+  ],
+  "blocks": [],
+  "presets": [{ "name": "Founder's Story" }]
+}
+{% endschema %}

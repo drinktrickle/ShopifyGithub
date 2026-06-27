@@ -1,0 +1,72 @@
+<section class="testimonials" style="background: {{ section.settings.bg_color }};">
+  <div class="container">
+    <h2 style="color: {{ section.settings.text_color }};">{{ section.settings.heading | default: 'Real people. Real results.' }}</h2>
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        <div class="t-card" {{ block.shopify_attributes }}>
+          <div class="t-stars" aria-label="5 stars">
+            <span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span>
+          </div>
+          <p class="t-quote">{{ block.settings.quote }}</p>
+          <p class="t-name">{{ block.settings.name }}</p>
+          {%- if block.settings.role != blank -%}
+            <p class="t-role">{{ block.settings.role }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#c6dfe5" },
+    { "type": "color", "id": "text_color", "label": "Heading color", "default": "#1c1c1a" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Real people. Real results." }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Write your testimonial here." },
+        { "type": "text", "id": "name", "label": "Customer name", "default": "Name" },
+        { "type": "text", "id": "role", "label": "Role / location (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I've tried every electrolyte brand on the market. Trickle is the only one that doesn't taste like a science experiment. Clean, fast, no crash.",
+            "name": "Maya R.",
+            "role": "Marathon runner · Portland, OR"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The bottle is the nicest water bottle I've owned. The powder? Two packets in my bag at all times. My coach asked what I changed.",
+            "name": "Dre M.",
+            "role": "CrossFit athlete · Austin, TX"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Finally a hydration brand that doesn't feel like it was designed in 2009. Looks incredible, tastes clean, actually works.",
+            "name": "Jess T.",
+            "role": "Yoga instructor · Brooklyn, NY"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

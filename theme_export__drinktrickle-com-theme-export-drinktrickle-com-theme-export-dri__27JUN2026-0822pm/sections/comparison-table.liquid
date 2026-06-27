@@ -1,0 +1,124 @@
+<section class="comparison-section" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; padding: 100px 0;">
+  <div class="container">
+    <div class="comparison-inner">
+
+      <!-- Left: heading -->
+      <div class="comparison-left">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="section-eyebrow" style="color: {{ section.settings.accent_color }};">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="comparison-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtext != blank -%}
+          <p class="comparison-subtext" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.subtext }}</p>
+        {%- endif -%}
+      </div>
+
+      <!-- Right: table -->
+      <div class="comparison-right">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th class="comparison-th comparison-th--feature" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.45 }};">Feature</th>
+              <th class="comparison-th comparison-th--trickle" style="color: {{ section.settings.accent_color }}; background: {{ section.settings.accent_color | color_mix: '#ffffff', 92 }};">Trickle</th>
+              <th class="comparison-th" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.col2_label | default: 'Sports Drinks' }}</th>
+              <th class="comparison-th" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.col3_label | default: 'Energy Drinks' }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'row' -%}
+                <tr class="comparison-row" {{ block.shopify_attributes }}>
+                  <td class="comparison-td comparison-td--feature" style="color: {{ section.settings.text_color }};">{{ block.settings.feature }}</td>
+                  <td class="comparison-td comparison-td--trickle" style="background: {{ section.settings.accent_color | color_mix: '#ffffff', 92 }};">
+                    {%- if block.settings.trickle_value == 'yes' -%}
+                      <span class="comparison-check" style="color: {{ section.settings.accent_color }};">✓</span>
+                    {%- elsif block.settings.trickle_value == 'no' -%}
+                      <span class="comparison-cross">✗</span>
+                    {%- else -%}
+                      <span class="comparison-partial">~</span>
+                    {%- endif -%}
+                  </td>
+                  <td class="comparison-td">
+                    {%- if block.settings.col2_value == 'yes' -%}
+                      <span class="comparison-check" style="color: {{ section.settings.accent_color }};">✓</span>
+                    {%- elsif block.settings.col2_value == 'no' -%}
+                      <span class="comparison-cross">✗</span>
+                    {%- else -%}
+                      <span class="comparison-partial">~</span>
+                    {%- endif -%}
+                  </td>
+                  <td class="comparison-td">
+                    {%- if block.settings.col3_value == 'yes' -%}
+                      <span class="comparison-check" style="color: {{ section.settings.accent_color }};">✓</span>
+                    {%- elsif block.settings.col3_value == 'no' -%}
+                      <span class="comparison-cross">✗</span>
+                    {%- else -%}
+                      <span class="comparison-partial">~</span>
+                    {%- endif -%}
+                  </td>
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison Table",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#f7f7f6" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#ff4b00" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "THE HONEST TRUTH" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trickle vs the rest." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "We let the ingredients do the talking." },
+    { "type": "text", "id": "col2_label", "label": "Column 2 header", "default": "Sports Drinks" },
+    { "type": "text", "id": "col3_label", "label": "Column 3 header", "default": "Energy Drinks" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature label", "default": "Zero added sugar" },
+        {
+          "type": "select", "id": "trickle_value", "label": "Trickle",
+          "options": [{ "value": "yes", "label": "Yes ✓" }, { "value": "no", "label": "No ✗" }, { "value": "partial", "label": "Partial ~" }],
+          "default": "yes"
+        },
+        {
+          "type": "select", "id": "col2_value", "label": "Column 2",
+          "options": [{ "value": "yes", "label": "Yes ✓" }, { "value": "no", "label": "No ✗" }, { "value": "partial", "label": "Partial ~" }],
+          "default": "no"
+        },
+        {
+          "type": "select", "id": "col3_value", "label": "Column 3",
+          "options": [{ "value": "yes", "label": "Yes ✓" }, { "value": "no", "label": "No ✗" }, { "value": "partial", "label": "Partial ~" }],
+          "default": "no"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison Table",
+      "blocks": [
+        { "type": "row", "settings": { "feature": "Zero added sugar", "trickle_value": "yes", "col2_value": "no", "col3_value": "no" } },
+        { "type": "row", "settings": { "feature": "No artificial flavours", "trickle_value": "yes", "col2_value": "no", "col3_value": "no" } },
+        { "type": "row", "settings": { "feature": "Science-backed doses", "trickle_value": "yes", "col2_value": "partial", "col3_value": "no" } },
+        { "type": "row", "settings": { "feature": "Vegan & gluten free", "trickle_value": "yes", "col2_value": "partial", "col3_value": "partial" } },
+        { "type": "row", "settings": { "feature": "No caffeine crash", "trickle_value": "yes", "col2_value": "yes", "col3_value": "no" } },
+        { "type": "row", "settings": { "feature": "4 key electrolytes", "trickle_value": "yes", "col2_value": "partial", "col3_value": "no" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

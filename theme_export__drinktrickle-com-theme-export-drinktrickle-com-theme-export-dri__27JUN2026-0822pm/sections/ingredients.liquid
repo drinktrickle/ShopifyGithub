@@ -1,0 +1,100 @@
+<section class="ingredients-section" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }}; padding: 100px 0;">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="ingredients-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="section-eyebrow" style="color: {{ section.settings.accent_color }};">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ingredients-heading" style="color: {{ section.settings.text_color }};">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtext != blank -%}
+        <p class="ingredients-subtext" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+    </div>
+
+    <!-- Ingredient cards grid -->
+    {%- if section.blocks.size > 0 -%}
+      <div class="ingredients-grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'ingredient' -%}
+            <div class="ingredient-card" {{ block.shopify_attributes }} style="background: {{ block.settings.card_bg_color }};">
+              {%- if block.settings.icon != blank -%}
+                <div class="ingredient-icon" style="color: {{ section.settings.accent_color }};">{{ block.settings.icon }}</div>
+              {%- endif -%}
+              {%- if block.settings.name != blank -%}
+                <h3 class="ingredient-name" style="color: {{ section.settings.text_color }};">{{ block.settings.name }}</h3>
+              {%- endif -%}
+              {%- if block.settings.dose != blank -%}
+                <p class="ingredient-dose" style="color: {{ section.settings.accent_color }};">{{ block.settings.dose }}</p>
+              {%- endif -%}
+              {%- if block.settings.benefit != blank -%}
+                <p class="ingredient-benefit" style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.65 }};">{{ block.settings.benefit }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Trust strip -->
+    {%- assign has_trust = false -%}
+    {%- if section.settings.trust1 != blank or section.settings.trust2 != blank or section.settings.trust3 != blank or section.settings.trust4 != blank -%}
+      {%- assign has_trust = true -%}
+    {%- endif -%}
+    {%- if has_trust -%}
+      <div class="ingredients-trust" style="border-color: {{ section.settings.text_color | color_modify: 'alpha', 0.15 }};">
+        {%- if section.settings.trust1 != blank -%}<span style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.trust1 }}</span>{%- endif -%}
+        {%- if section.settings.trust2 != blank -%}<span class="ingredients-trust-sep" style="color: {{ section.settings.accent_color }};">·</span><span style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.trust2 }}</span>{%- endif -%}
+        {%- if section.settings.trust3 != blank -%}<span class="ingredients-trust-sep" style="color: {{ section.settings.accent_color }};">·</span><span style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.trust3 }}</span>{%- endif -%}
+        {%- if section.settings.trust4 != blank -%}<span class="ingredients-trust-sep" style="color: {{ section.settings.accent_color }};">·</span><span style="color: {{ section.settings.text_color | color_modify: 'alpha', 0.6 }};">{{ section.settings.trust4 }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "settings": [
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#1c1c1a" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#ff4b00" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "WHAT'S INSIDE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Every ingredient. No secrets." },
+    { "type": "textarea", "id": "subtext", "label": "Subtext", "default": "Science-backed doses. Nothing hidden. Nothing wasted." },
+    { "type": "header", "content": "No Nasties Trust Strip" },
+    { "type": "text", "id": "trust1", "label": "Trust item 1", "default": "Zero sugar" },
+    { "type": "text", "id": "trust2", "label": "Trust item 2", "default": "No artificial flavours" },
+    { "type": "text", "id": "trust3", "label": "Trust item 3", "default": "Gluten free" },
+    { "type": "text", "id": "trust4", "label": "Trust item 4", "default": "Vegan" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "⚡" },
+        { "type": "text", "id": "name", "label": "Ingredient name", "default": "Sodium" },
+        { "type": "text", "id": "dose", "label": "Dose", "default": "500mg" },
+        { "type": "text", "id": "benefit", "label": "Benefit (one line)", "default": "Replaces what sweat takes away." },
+        { "type": "color", "id": "card_bg_color", "label": "Card background", "default": "#2a2a28" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients",
+      "blocks": [
+        { "type": "ingredient", "settings": { "icon": "⚡", "name": "Sodium", "dose": "500mg", "benefit": "The primary electrolyte lost in sweat." } },
+        { "type": "ingredient", "settings": { "icon": "💪", "name": "Potassium", "dose": "200mg", "benefit": "Supports muscle function and recovery." } },
+        { "type": "ingredient", "settings": { "icon": "🦴", "name": "Magnesium", "dose": "60mg", "benefit": "Reduces cramping and aids sleep." } },
+        { "type": "ingredient", "settings": { "icon": "🌊", "name": "Calcium", "dose": "100mg", "benefit": "Keeps bones and nerves firing right." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

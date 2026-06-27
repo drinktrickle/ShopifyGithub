@@ -1,0 +1,100 @@
+{%- if section.settings.enabled -%}
+<div class="announcement-bar" id="announcement-bar" style="background: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="announcement-inner">
+
+    {%- if section.settings.show_countdown and section.settings.countdown_end != blank -%}
+      <div class="announcement-countdown" id="announcement-countdown">
+        <span class="acd-label">Ends in</span>
+        <span class="acd-timer" id="acd-timer">--:--:--</span>
+      </div>
+      <span class="announcement-divider">·</span>
+    {%- endif -%}
+
+    <p class="announcement-text">
+      {%- if section.settings.link != blank -%}
+        <a href="{{ section.settings.link }}" style="color: {{ section.settings.text_color }};">{{ section.settings.text }}</a>
+      {%- else -%}
+        {{ section.settings.text }}
+      {%- endif -%}
+    </p>
+
+    {%- if section.settings.text2 != blank -%}
+      <span class="announcement-divider">·</span>
+      <p class="announcement-text">
+        {%- if section.settings.link2 != blank -%}
+          <a href="{{ section.settings.link2 }}" style="color: {{ section.settings.text_color }};">{{ section.settings.text2 }}</a>
+        {%- else -%}
+          {{ section.settings.text2 }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.text3 != blank -%}
+      <span class="announcement-divider">·</span>
+      <p class="announcement-text">{{ section.settings.text3 }}</p>
+    {%- endif -%}
+
+  </div>
+
+  {%- if section.settings.dismissible -%}
+    <button class="announcement-close" id="announcement-close" aria-label="Close announcement">&times;</button>
+  {%- endif -%}
+</div>
+
+{%- if section.settings.show_countdown and section.settings.countdown_end != blank -%}
+<script>
+(function(){
+  var end = new Date('{{ section.settings.countdown_end }}').getTime();
+  var timer = document.getElementById('acd-timer');
+  if (!timer || isNaN(end)) return;
+  function tick() {
+    var diff = end - Date.now();
+    if (diff <= 0) { timer.textContent = 'Expired'; return; }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    timer.textContent = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+{%- endif -%}
+
+<script>
+(function(){
+  var bar = document.getElementById('announcement-bar');
+  var closeBtn = document.getElementById('announcement-close');
+  if (!closeBtn || !bar) return;
+  var key = 'ann-dismissed-{{ section.id }}';
+  if (sessionStorage.getItem(key)) { bar.style.display = 'none'; return; }
+  closeBtn.addEventListener('click', function(){
+    bar.style.maxHeight = bar.scrollHeight + 'px';
+    requestAnimationFrame(function(){ bar.style.maxHeight = '0'; bar.style.opacity = '0'; });
+    setTimeout(function(){ bar.style.display = 'none'; }, 300);
+    sessionStorage.setItem(key, '1');
+  });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show announcement bar", "default": true },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#ff4b00" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#1c1c1a" },
+    { "type": "text", "id": "text", "label": "Message 1", "default": "🚚 Free shipping on orders over £35" },
+    { "type": "url", "id": "link", "label": "Message 1 link (optional)" },
+    { "type": "text", "id": "text2", "label": "Message 2 (optional)", "default": "Use code TRICKLE10 for 10% off" },
+    { "type": "url", "id": "link2", "label": "Message 2 link (optional)" },
+    { "type": "text", "id": "text3", "label": "Message 3 (optional)" },
+    { "type": "checkbox", "id": "dismissible", "label": "Allow dismissal", "default": true },
+    { "type": "header", "content": "Countdown timer" },
+    { "type": "checkbox", "id": "show_countdown", "label": "Show countdown timer", "default": false },
+    { "type": "text", "id": "countdown_end", "label": "End date/time", "info": "Format: 2026-12-31T23:59:00 (your store's timezone)" }
+  ],
+  "presets": [{ "name": "Announcement bar" }]
+}
+{% endschema %}
